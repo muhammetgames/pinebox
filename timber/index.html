@@ -59,16 +59,7 @@ kbd { display: inline-block; min-width: 24px; padding: 0 7px; border-radius: 7px
 .combo { position: fixed; left: 50%; top: 40%; font-size: 46px; pointer-events: none; white-space: nowrap; animation: combo .9s cubic-bezier(.2,.9,.3,1) forwards; }
 .combo small { font-size: 24px; display: block; text-align: center; color: #e9f7e4; }
 @keyframes combo { 0% { opacity: 0; transform: translate(-50%,10px) scale(.5); } 18% { opacity: 1; transform: translate(-50%,-14px) scale(1.12); } 30% { transform: translate(-50%,-14px) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,-60px) scale(.95); } }
-#streak { right: 5.5vw; top: 34%; text-align: center; opacity: 0; transform: rotate(-5deg) scale(.8); transform-origin: 100% 50%; transition: opacity .3s, transform .3s; --c: #fff4c4; }
-#streak.on { opacity: 1; transform: rotate(-5deg) scale(1); }
-#stN { display: block; font-size: 68px; line-height: 1; font-weight: 400; color: var(--c); }
-#stL { display: block; min-height: 24px; margin-top: 4px; font-size: 20px; font-weight: 400; color: #fff; }
-.st-bar { display: block; width: 150px; height: 10px; margin: 8px auto 0; border-radius: 6px; background: rgba(10,35,20,.55); border: 2px solid var(--ink); overflow: hidden; }
-#stBar { display: block; height: 100%; background: var(--c); transform-origin: 0 50%; }
-#streak.hot #stN { animation: stHot .45s ease-in-out infinite alternate; }
-@keyframes stHot { from { filter: drop-shadow(0 0 0 transparent); } to { filter: drop-shadow(0 0 12px var(--c)); } }
 .flycoin { position: fixed; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; pointer-events: none; will-change: transform; }
-@media (max-height: 760px) { #stN { font-size: 52px; } }
 #toast { left: 50%; top: 27%; font-size: 52px; white-space: nowrap; opacity: 0; transform: translate(-50%,-50%); }
 #toast.on { animation: toast 2.4s ease-out forwards; }
 @keyframes toast { 0% { opacity: 0; transform: translate(-50%,-30%) scale(.7); } 12% { opacity: 1; transform: translate(-50%,-50%) scale(1.08); } 20% { transform: translate(-50%,-50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,-62%); } }
@@ -380,7 +371,6 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px;
   </div>
   <div id="bossBanner" class="hud"><div class="bb-big td" data-t=""><span></span></div><div class="bb-sub td o3"></div></div>
   <div id="gain" class="hud td o2"></div>
-  <div id="streak" class="hud td"><b id="stN" class="o3">x0</b><small id="stL" class="o2"></small><span class="st-bar"><i id="stBar"></i></span></div>
   <div id="counter" class="hud">
     <svg id="ctrSvg" viewBox="0 0 640 196" width="430" height="132">
       <g font-family="TD, 'Arial Black', sans-serif" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
@@ -1646,12 +1636,9 @@ const swing = { t: -1, dur: 0.5, hit: false, hold: 0 };
 const shop = { open: false, dismissed: false, releasing: false, tab: 'up' };
 const keys = {}; let mouseDown = false, time = 0, shake = 0, lastVP = M.id(), axeSway = { x: 0, y: 0 }, axeHide = 0, settingsFrom = 'menu';
 const parts = [], falling = [], slashes = [];
-// the satisfying bits: tumbling logs, expanding rings, hit-pause, camera kick, slow motion, chop streak
+// the satisfying bits: tumbling logs, expanding rings, hit-pause, camera kick, slow motion
 const debris = [], rings = [];
 const juice = { rustleT: -9, stop: 0, stopCd: 0, kick: 0, dip: 0, punch: 0, slow: 0, thudT: 0, tokT: 0, tokN: 0, crackT: 0, coinT: 0, fly: 0, coinBox: null, coinBoxT: -9 };
-const streak = { n: 0, t: 0, rank: -1, shown: '' };
-const STREAK_SECS = 2.6;
-const RANKS = [[10, 'Warming up', '#fff4c4'], [25, 'Nice chopping', '#c9f58a'], [50, 'On a roll', '#8fe36a'], [100, 'On fire', '#ffb52e'], [250, 'Unstoppable', '#ff8a3c'], [500, 'Timber storm', '#ff6450'], [1000, 'Lumber legend', '#ff5fa8'], [2500, 'Forest\'s nightmare', '#c08bff']];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let growNow = 100;   // clock for trees popping in: a tree's grow delay is the moment it appeared
 const axeDef = () => AXES[G.axe];
@@ -1762,7 +1749,6 @@ const sfx = {
   rustle(v = 1) { nz({ type: 'highpass', f: 3800, a: 0.02, d: 0.34, v: 0.08 * v }); nz({ f: 6200, q: 0.8, a: 0.04, d: 0.24, v: 0.045 * v }); },
   // a wooden "tok" that climbs a scale while logs keep popping
   tok(i) { const f = 392 * Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24][i % 11] / 12); tn({ f, f2: f * 0.985, a: 0.002, d: 0.1, v: 0.1 }); tn({ type: 'triangle', f: f * 2.01, d: 0.035, v: 0.045 }); nz({ f: 2400, q: 4, a: 0.001, d: 0.02, v: 0.05 }); },
-  rank(i) { const r = 523 * Math.pow(2, Math.min(i, 7) / 12); [0, 4, 7, 12].forEach((st, j) => tn({ type: 'triangle', f: r * Math.pow(2, st / 12), t: j * 0.055, d: 0.22, v: 0.12 })); nz({ type: 'highpass', f: 5000, a: 0.01, d: 0.3, v: 0.05, t: 0.16 }); },
   slowmo() { tn({ f: 220, f2: 55, a: 0.02, d: 1.1, v: 0.4 }); nz({ type: 'lowpass', f: 1400, f2: 120, a: 0.02, d: 1.0, v: 0.3 }); tn({ type: 'triangle', f: 1320, f2: 660, t: 0.05, d: 0.9, v: 0.06 }); },
   laugh() { for (let i = 0; i < 6; i++) tn({ type: 'sawtooth', f: 105 - i * 6, f2: 70, t: i * 0.19, a: 0.02, d: 0.14, v: 0.3, lp: 520 }); }
 };
@@ -1784,19 +1770,64 @@ function ambience() {
     if (lvl === 2 && Math.random() < 0.3) for (let i = 0; i < 3; i++) tn({ type: 'square', f: rand(140, 190), f2: 110, t: i * 0.18, d: 0.08, v: 0.03, lp: 500 });
   }, 1000);
 }
+// Three moods, crossfaded: the usual tune, a creeping dread while a giant counts down, and a calm groove after a save.
+const MUS = { chillUntil: -1, notes: { normal: 0, dread: 0, chill: 0 } };
+function musicMode() {
+  if (boss.state === 'rise' || boss.state === 'hold' || boss.state === 'throw') return 'dread';
+  if (boss.state === 'saved' || time < MUS.chillUntil) return 'chill';
+  return 'normal';
+}
 function music() {
-  const prog = [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]], pat = [0, 1, 2, 1, 0, 2, 1, 2], beat = 0.3;
-  let i = 0, next = 0;
+  const c = A.ctx, bus = {};
+  for (const k of ['normal', 'dread', 'chill']) { const g = c.createGain(); g.gain.value = k === 'normal' ? 1 : 0; g.connect(A.music); bus[k] = g; }
+  // dread bed: a low detuned drone with a slowly breathing filter, and a thin cold whistle on top
+  const dl = c.createBiquadFilter(); dl.type = 'lowpass'; dl.frequency.value = 240; dl.Q.value = 3;
+  const dg = c.createGain(); dg.gain.value = 0.11; dl.connect(dg); dg.connect(bus.dread);
+  for (const [f, ty] of [[55, 'sawtooth'], [55.35, 'sawtooth'], [77.78, 'triangle']]) { const o = c.createOscillator(); o.type = ty; o.frequency.value = f; o.connect(dl); o.start(); }
+  const lf = c.createOscillator(), lg = c.createGain(); lf.frequency.value = 0.09; lg.gain.value = 140; lf.connect(lg); lg.connect(dl.frequency); lf.start();
+  const ws = c.createBufferSource(); ws.buffer = A.noise; ws.loop = true; const wf = c.createBiquadFilter(); wf.type = 'bandpass'; wf.frequency.value = 2300; wf.Q.value = 14;
+  const wg = c.createGain(); wg.gain.value = 0.05; ws.connect(wf); wf.connect(wg); wg.connect(bus.dread); ws.start();
+  const wl = c.createOscillator(), wlg = c.createGain(); wl.frequency.value = 0.05; wlg.gain.value = 900; wl.connect(wlg); wlg.connect(wf.frequency); wl.start();
+
+  const NORMAL = (i, at) => {
+    const prog = [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]], pat = [0, 1, 2, 1, 0, 2, 1, 2], root = L ? [392, 349, 440][L.idx] : 392;
+    const ch = prog[Math.floor(i / 8) % 4], st = i % 8, semi = ch[pat[st]] + (st === 3 || st === 7 ? 12 : 0);
+    tn({ type: 'triangle', f: root * Math.pow(2, semi / 12), a: 0.005, d: 0.45, v: 0.07, lp: 2200, out: bus.normal, at });
+    if (st === 0 || st === 4) tn({ type: 'sine', f: root / 4 * Math.pow(2, ch[0] / 12), a: 0.01, d: 0.9, v: 0.12, out: bus.normal, at });
+    return 0.3;
+  };
+  const BELLS = [440, 466.16, 622.25, 659.26, 523.25, 349.23, 880, 932.33];
+  const DREAD = (i, at) => {
+    // two creeping low notes, half a step apart, that speed up as the clock runs down
+    const k = boss.state === 'hold' ? clamp(1 - boss.timer / boss.total, 0, 1) : boss.state === 'throw' ? 1 : 0;
+    const beat = boss.state === 'hold' && boss.timer <= 10 ? 0.3 : lerp(0.78, 0.42, k), o = bus.dread;
+    const f = i % 2 ? 116.54 : 110;
+    tn({ type: 'sawtooth', f, a: 0.012, d: beat * 0.85, v: 0.1 + k * 0.05, lp: 320 + k * 260, out: o, at });
+    tn({ type: 'sine', f: f / 2, a: 0.01, d: beat * 0.9, v: 0.16, out: o, at });
+    if (i % 4 === 2) { const b = pick(BELLS); tn({ f: b, a: 0.004, d: 2.4, v: 0.05, out: o, at }); tn({ f: b * 2.76, a: 0.002, d: 0.9, v: 0.014, out: o, at }); }
+    if (i % 8 === 0) tn({ f: 58, f2: 38, a: 0.01, d: 1.3, v: 0.22, out: o, at });
+    if (i % 16 === 8) [220, 233.08, 311.13].forEach(fq => tn({ type: 'triangle', f: fq, a: 1.6, d: 2.6, v: 0.028, lp: 1300, out: o, at }));
+    return beat;
+  };
+  // calm after the storm: warm seventh chords, a lazy arpeggio and a soft hi-hat
+  const CHORDS = [[5, 9, 12, 16], [4, 7, 11, 14], [2, 5, 9, 12], [0, 4, 7, 11]], C4 = 261.63, n2f = s => C4 * Math.pow(2, s / 12);
+  const CHILL = (i, at) => {
+    const beat = 0.42, ch = CHORDS[Math.floor(i / 8) % 4], st = i % 8, o = bus.chill, sw = st % 2 ? beat * 0.14 : 0;
+    if (st === 0) ch.forEach(s => { tn({ type: 'triangle', f: n2f(s), a: 0.35, d: beat * 8, v: 0.024, lp: 1500, out: o, at }); tn({ f: n2f(s) * 1.003, a: 0.5, d: beat * 7, v: 0.016, out: o, at }); });
+    if (st === 0 || st === 5) tn({ f: n2f(ch[0] - 24), a: 0.02, d: 1.5, v: 0.15, out: o, at: at + sw });
+    if (st !== 7) tn({ f: n2f(ch[[0, 2, 1, 3, 2, 1, 3, 2][st]] + 12), a: 0.006, d: 0.55, v: 0.04, lp: 2600, out: o, at: at + sw });
+    if (st % 2) nz({ type: 'highpass', f: 7000, a: 0.002, d: 0.035, v: 0.014, out: o, t: Math.max(0, at + sw - c.currentTime) });
+    if (st === 4 && i % 16 === 4) tn({ f: n2f(ch[3] + 24), a: 0.01, d: 1.6, v: 0.018, out: o, at });
+    return beat;
+  };
+  const PLAY = { normal: NORMAL, dread: DREAD, chill: CHILL }, seq = { normal: { i: 0, next: 0 }, dread: { i: 0, next: 0 }, chill: { i: 0, next: 0 } };
+  let mode = 'normal';
   setInterval(() => {
-    const c = A.ctx; if (!c || c.state !== 'running') return;
-    if (next < c.currentTime) next = c.currentTime + 0.05;
-    const root = L ? [392, 349, 440][L.idx] : 392;
-    while (next < c.currentTime + 0.4) {
-      const ch = prog[Math.floor(i / 8) % 4], st = i % 8, semi = ch[pat[st]] + (st === 3 || st === 7 ? 12 : 0);
-      tn({ type: 'triangle', f: root * Math.pow(2, semi / 12), a: 0.005, d: 0.45, v: 0.07, lp: 2200, out: A.music, at: next });
-      if (st === 0 || st === 4) tn({ type: 'sine', f: root / 4 * Math.pow(2, ch[0] / 12), a: 0.01, d: 0.9, v: 0.12, out: A.music, at: next });
-      i++; next += beat;
-    }
+    if (!A.ctx || c.state !== 'running') return;
+    const m = musicMode();
+    if (m !== mode) { mode = m; for (const k in bus) bus[k].gain.setTargetAtTime(k === m ? 1 : 0, c.currentTime, k === m ? 0.7 : 0.35); seq[m].i = 0; seq[m].next = c.currentTime + 0.2; }
+    const q = seq[m]; if (q.next < c.currentTime) q.next = c.currentTime + 0.05;
+    while (q.next < c.currentTime + 0.4) { const at = q.next; q.next += PLAY[m](q.i++, at); MUS.notes[m]++; }
   }, 100);
 }
 
@@ -1815,24 +1846,6 @@ function combo(n) {
   const d = document.createElement('div'); d.className = 'combo td o3'; d.innerHTML = `+${n}<small class="o2">${n === 1 ? 'tree' : 'trees'}</small>`;
   d.style.fontSize = Math.round(46 * clamp(1 + Math.log2(Math.max(1, n)) * 0.11, 1, 1.75)) + 'px'; if (n >= 8) d.style.color = '#ffd34d';
   d.style.marginLeft = rand(-50, 50) + 'px'; document.body.appendChild(d); d.addEventListener('animationend', () => d.remove());
-}
-/* ---------- chop streak: keep chopping and the number climbs through ranks ---------- */
-function streakAdd(n) {
-  streak.n += n; streak.t = STREAK_SECS;
-  let r = -1; for (let i = 0; i < RANKS.length; i++) if (streak.n >= RANKS[i][0]) r = i;
-  const e = $('streak');
-  if (r > streak.rank) {
-    streak.rank = r; sfx.rank(r); e.style.setProperty('--c', RANKS[r][2]); $('stL').textContent = RANKS[r][1]; bump($('stL')); e.classList.toggle('hot', r >= 3);
-    rings.push({ x: pl.x, y: 0.1, z: pl.z, t: 0, d: 0.6, r0: 0.6, r1: 7 + r * 1.5, c: hex(RANKS[r][2]), a: 0.6 });
-    if (parts.length < 700) for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283; addP('spark', pl.x + Math.cos(a) * 3.2, rand(0.3, 1.4), pl.z + Math.sin(a) * 3.2, Math.cos(a) * 2.5, rand(1, 2.4), Math.sin(a) * 2.5, rand(0.1, 0.18), hex(RANKS[r][2]), rand(0.5, 0.9)); }
-  }
-  if (streak.n >= 3) { const txt = 'x' + fmtN(streak.n); if (txt !== streak.shown) { streak.shown = txt; $('stN').textContent = txt; bump($('stN')); } e.classList.add('on'); }
-}
-function streakTick(dt) {
-  if (streak.n <= 0) return;
-  streak.t -= dt;
-  if (streak.t <= 0 || G.mode === 'menu') { streak.n = 0; streak.rank = -1; streak.shown = ''; const e = $('streak'); e.classList.remove('on', 'hot'); e.style.setProperty('--c', '#fff4c4'); $('stL').textContent = ''; return; }
-  $('stBar').style.transform = `scaleX(${(streak.t / STREAK_SECS).toFixed(3)})`;
 }
 // a coin hops out of a broken log and flies up to your coin count (just for show: the coins were already added)
 function flyCoin(x, y, z) {
@@ -2143,7 +2156,7 @@ function addP(kind, x, y, z, vx, vy, vz, s, c, life) {
   parts.push({ kind, x, y, z, vx, vy, vz, s, c, life, max: life, rx: Math.random() * 6, ry: Math.random() * 6, vr: rand(-14, 14), ph: Math.random() * 6 });
 }
 function startSwing() {
-  if (swing.t >= 0 || G.mode !== 'play' || shop.open || fxT.freeze > 0 || jail.t > 0) return;
+  if (swing.t >= 0 || G.mode !== 'play' || shop.open || fxT.freeze > 0 || jail.t > 0 || boss.state !== 'none') return;   // a giant is here: you can only watch
   swing.t = 0; swing.dur = swingTime(lv.swing); swing.hit = false; swing.hold = 0;
 }
 // fell trees; they topple along (fx, fz) mixed with outward from (ox, oz)
@@ -2165,7 +2178,6 @@ function fell(list, ox, oz, src, sideX = 0, sideZ = 0) {
   setTimeout(() => sfx.crash(n), 260);
   shake = Math.min(1, shake + 0.18 + n * 0.015);
   if (n > 1 || src !== 'chop') combo(n);
-  if (src === 'chop' || src === 'like') streakAdd(n);
   if (src === 'chop' && n >= 6 && rings.length < 40) rings.push({ x: ox, y: 0.08, z: oz, t: 0, d: 0.45, r0: 1, r1: reach() * 1.4 + 2, c: COL.ringHot, a: 0.5 });
   if (G.left <= 0 && src === 'chop' && !calm) { juice.slow = SLOW_SECS; sfx.slowmo(); }   // the last tree goes down in slow motion
   G.chopped = true;
@@ -2182,7 +2194,7 @@ const SLOW_SECS = 1.3;
 const easeIOinv = y => y < 0.5 ? Math.sqrt(y / 2) : 1 - Math.sqrt((1 - y) * 2) / 2;
 function doChop() {
   const list = treesInArc(reach()).slice(0, perSwing());
-  slashes.push({ t: -0.05, r: reach(), x: pl.x, z: pl.z, yaw: pl.yaw, c: streak.rank >= 3 ? mixc(WHITE, hex(RANKS[streak.rank][2]), 0.7) : null });
+  slashes.push({ t: -0.05, r: reach(), x: pl.x, z: pl.z, yaw: pl.yaw });
   swing.contacted = false; swing.n = list.length;
   if (!list.length) return false;
   const fx = -Math.sin(pl.yaw), fz = -Math.cos(pl.yaw), lx = -Math.cos(pl.yaw), lz = Math.sin(pl.yaw), strikeTime = 0.28 * swing.dur;
@@ -2204,7 +2216,6 @@ function contactFx(t) {
       addP('chip', t.x + dx / d * t.r, y, t.z + dz / d * t.r, dx / d * rand(0.5, 2.6) - t.dx * rand(0.5, 2.4) + rand(-0.6, 0.6), rand(1.2, 4), dz / d * rand(0.5, 2.6) - t.dz * rand(0.5, 2.4) + rand(-0.6, 0.6), core ? rand(0.04, 0.085) : rand(0.03, 0.06), core ? shade(COL.chip, rand(0.8, 1.15)) : shade(t.bark, rand(0.8, 1.1)), rand(0.8, 1.4));
     }
     for (let i = 0; i < 2; i++) addP('leaf', t.x + rand(-0.5, 0.5), t.h * 1.3, t.z + rand(-0.5, 0.5), 0, 0, 0, rand(0.08, 0.13), t.kind === 'snowpine' ? WHITE : t.leaf, rand(2, 3.2));
-    if (streak.rank >= 3) for (let i = 0; i < 2; i++) addP('spark', t.x + rand(-0.2, 0.2), y + rand(-0.2, 0.3), t.z + rand(-0.2, 0.2), rand(-1, 1), rand(1.5, 3), rand(-1, 1), rand(0.07, 0.12), hex(RANKS[streak.rank][2]), rand(0.35, 0.6));
   }
   // a bright ring where the blade goes through the trunk
   if (rings.length < 40) rings.push({ x: t.x, y: 0.27, z: t.z, t: 0, d: 0.2, r0: t.r * 1.3, r1: t.r * 5.5, c: WHITE, a: 0.85 });
@@ -2404,7 +2415,7 @@ function bossStartHold() {
 function bossStartSaved(who, pic, shield) {
   boss.state = 'saved'; boss.t = 0; boss.saver = who; boss.savedByShield = !!shield; boss.lock = 7.6; boss.hitDone = false; boss.hits = 0; boss.fly = 0; boss.gDebris = false; boss.pounds = 0; boss.star = false; boss.charged = false; boss.sonic = false; boss.bannered = false;
   $('boss').classList.add('out'); $('bossBars').classList.add('on'); document.body.classList.remove('boss-urgent');
-  sfx.rumble(1.0); shake = Math.max(shake, 0.7);
+  sfx.rumble(1.0); shake = Math.max(shake, 0.7); MUS.chillUntil = 1e9;   // calm music from the save onwards
 }
 function bossStartThrow() {
   boss.state = 'throw'; boss.t = 0; boss.lock = 4.0; boss.thrown = false; boss.regrown = false;
@@ -2412,6 +2423,7 @@ function bossStartThrow() {
   sfx.roar();
 }
 function bossEnd() {
+  MUS.chillUntil = boss.state === 'saved' ? time + 22 : -1;   // after a save the calm music plays on for a while
   $('speed').className = ''; impactStop();
   boss.state = 'none'; boss.dark = 0; boss.gold = 0; boss.zoom = 0; boss.kick = 0; boss.lock = 0; boss.growing = false; boss.count = null; boss.fx.length = 0; boss.seeds.length = 0;
   $('boss').classList.add('hidden'); $('boss').classList.remove('on', 'out', 'urgent'); $('bossBars').classList.remove('on'); document.body.classList.remove('boss-urgent'); setLeft();
@@ -2455,11 +2467,12 @@ function bossTick(dt) {
   boss.kick = Math.max(0, boss.kick - dt * 3.2);
   boss.t += dt; const t = boss.t, B = boss;
   bossPose();   // keep the pose in step with the state, so positions below are always there
+  if (B.state === 'hold') B.lock = Math.max(B.lock, 0.6);   // during the countdown your eyes stay on the giant
   B.lock = Math.max(0, B.lock - dt); B.roar = Math.max(0, B.roar - dt * 1.4);
   const wantDark = B.state === 'saved' ? (t > 3.8 ? 0 : 1) : B.state === 'throw' ? (t > 3.6 ? 0 : 1) : 1;
   B.dark += (wantDark - B.dark) * Math.min(1, dt * (wantDark ? 1.6 : 1.1));
   B.gold = Math.max(0, B.gold - dt * 0.45);
-  const wantZoom = B.lock > 0.4 ? (B.state === 'saved' && t > 2.85 && t < 3.8 ? 1.7 : 1) : 0;
+  const wantZoom = B.lock > 0.4 ? (B.state === 'saved' && t > 2.85 && t < 3.8 ? 1.7 : B.state === 'hold' ? 0.55 : 1) : 0;
   B.zoom += (wantZoom - B.zoom) * Math.min(1, dt * 3);
   // camera: look at him during the big moments
   if (B.lock > 0 && B.P) {
@@ -3050,14 +3063,14 @@ function update(dt) {
   time += dt;
   const act = G.mode === 'play';
   if (act) G.elapsed += dt;
-  if (act) {
+  if (act && boss.state === 'none') {
     if (keys.ArrowLeft) pl.tyaw += 2 * dt; if (keys.ArrowRight) pl.tyaw -= 2 * dt;
     if (keys.ArrowUp) pl.tpitch = Math.min(1.2, pl.tpitch + 1.5 * dt); if (keys.ArrowDown) pl.tpitch = Math.max(-1.4, pl.tpitch - 1.5 * dt);
   }
   if (S.smooth) { const k = 1 - Math.exp(-dt * 22); pl.yaw += (pl.tyaw - pl.yaw) * k; pl.pitch += (pl.tpitch - pl.pitch) * k; } else { pl.yaw = pl.tyaw; pl.pitch = pl.tpitch; }
   const fx = -Math.sin(pl.yaw), fz = -Math.cos(pl.yaw), rx = Math.cos(pl.yaw), rz = -Math.sin(pl.yaw);
   let mx = 0, mz = 0;
-  if (act && fxT.freeze <= 0) { if (keys.KeyW) { mx += fx; mz += fz; } if (keys.KeyS) { mx -= fx; mz -= fz; } if (keys.KeyD) { mx += rx; mz += rz; } if (keys.KeyA) { mx -= rx; mz -= rz; } }
+  if (act && fxT.freeze <= 0 && boss.state === 'none') { if (keys.KeyW) { mx += fx; mz += fz; } if (keys.KeyS) { mx -= fx; mz -= fz; } if (keys.KeyD) { mx += rx; mz += rz; } if (keys.KeyA) { mx -= rx; mz -= rz; } }
   growNow += dt;
   if (act) { liveTick(dt); bossTick(dt); jailTick(dt); holdTick(dt); spectacleTick(dt); }
   leftTick(dt);
@@ -3125,7 +3138,6 @@ function update(dt) {
   }
   for (let i = rings.length - 1; i >= 0; i--) { rings[i].t += dt; if (rings[i].t >= rings[i].d) rings.splice(i, 1); }
   juice.kick *= Math.exp(-dt * 15); juice.dip *= Math.exp(-dt * 15); juice.punch *= Math.exp(-dt * 9); juice.stopCd -= dt;
-  streakTick(dt);
   if (swing.recoil > 0) swing.recoil = Math.max(0, swing.recoil - dt * 1.2);
   for (const t of falling) if (t.flash > 0) t.flash -= dt;
   for (let i = slashes.length - 1; i >= 0; i--) { slashes[i].t += dt; if (slashes[i].t > 0.4) slashes.splice(i, 1); }
@@ -3398,7 +3410,7 @@ function updateHud() {
   const afford = UP.some(u => lv[u.id] < u.max && G.coins >= upCost(u, lv[u.id])) || AXES.some(a => !G.owned.includes(a.id) && G.coins >= a.cost);
   if (G.mode !== 'play' || shop.open) hint = '';
   else if (!G.locked && G.lockFails < 2) hint = 'Click to look around';
-  else if (hold.on || jail.t > 0) hint = '';
+  else if (hold.on || jail.t > 0 || boss.state !== 'none') hint = '';
   else if (!G.chopped) hint = inRange ? 'Click to swing!' : 'Walk up to the trees and click to swing your axe';
   else if (!G.shopVisited && afford) hint = 'You can afford an upgrade! Visit Bram\'s shop';
   if (hint !== hudC.hint) { hudC.hint = hint; const e = $('hint'); if (hint) e.innerHTML = hint; e.classList.toggle('on', !!hint); }
@@ -3474,7 +3486,8 @@ window.timber = {
   bossSkip(sec) { boss.stepping = true; for (let i = 0; i < sec / 0.05; i++) { time += 0.05; bossTick(0.05); for (const c of L.chunkList) if (c.dirty) rebuildChunk(c); } boss.stepping = false; }, bossStop(v) { boss.stop = v; }, bossTimer(sec) { boss.timer = sec; }, bossLook() { if (boss.P) { const tp = boss.P.chest, dx = tp[0] - pl.x, dz = tp[2] - pl.z; pl.yaw = pl.tyaw = Math.atan2(-dx, -dz); pl.pitch = pl.tpitch = clamp(Math.atan2(tp[1] - pl.y, Math.hypot(dx, dz)), -0.2, 1.1); } },
   jail: () => ({ t: +jail.t.toFixed(2), on: jail.on }), hold: () => ({ on: hold.on, t: +hold.t.toFixed(2) }), step(sec) { for (let i = 0; i < sec / 0.05; i++) { jailTick(0.05); holdTick(0.05); } },
   freeze(v) { frozen = v; }, sim(sec, h = 1 / 60) { for (let i = 0; i < Math.round(sec / h); i++) update(h); },
-  juice: () => ({ debris: debris.length, rings: rings.length, parts: parts.length, falling: falling.length, streak: streak.n, rank: streak.rank, fly: juice.fly, slow: juice.slow }),
+  mus() { if (!A.ctx) return { ctx: 'none', mode: musicMode() }; if (!A.an) { A.an = A.ctx.createAnalyser(); A.an.fftSize = 2048; A.music.connect(A.an); } const d = new Float32Array(2048); A.an.getFloatTimeDomainData(d); let r = 0; for (const v of d) r += v * v; return { ctx: A.ctx.state, mode: musicMode(), notes: { ...MUS.notes }, rms: +Math.sqrt(r / d.length).toFixed(4) }; },
+  juice: () => ({ debris: debris.length, rings: rings.length, parts: parts.length, falling: falling.length, fly: juice.fly, slow: juice.slow }),
   trees: () => ({ all: L.trees.length, base: L.base, standing: L.trees.filter(t => t.state === 'stand').length, extraStanding: L.trees.filter(t => t.extra && t.state === 'stand').length }),
   info: () => ({ mode: G.mode, level: LV, coins: G.coins, left: G.left, total: L.total, lv: { ...lv }, axe: axeDef().id, shop: shop.open, falling: falling.length, x: pl.x, z: pl.z, inRange, cine: +cine.t.toFixed(2) }),
   debug: {

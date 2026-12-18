@@ -9,9 +9,9 @@
       "tagline": "Three forests. One giant axe.",
       "description": "Chop your way through 16,000 trees across three hand-built forests: an overgrown backyard, the snowy Frostpine Valley, and the deep Amazon. Leafy trees, real shadows and a living sky. Every swing sweeps through the trees, every tree pays out coins, and Bram's Trading Post turns those coins into faster swings, longer reach and bigger axes. Built for TikTok LIVE: viewers' gifts change the game while you play.",
       "developer": "StreamForge Games",
-      "version": "1.6.0",
+      "version": "1.6.1",
       "entry": "index.html",
-      "sizeBytes": 348838,
+      "sizeBytes": 350289,
       "accent": "#6be05a",
       "tags": [
         "Casual",
@@ -45,12 +45,21 @@
       ],
       "patchNotes": [
         {
+          "version": "1.6.1",
+          "date": "Dec 18, 2026",
+          "notes": [
+            "Removed the chop streak counter",
+            "During a reset you can't walk, turn or swing: your view locks onto the giant for the whole countdown",
+            "Eerie music plays while the giant counts down, and speeds up as time runs out",
+            "Calm music plays after a save"
+          ]
+        },
+        {
           "version": "1.6.0",
           "date": "Dec 18, 2026",
           "notes": [
             "Trees break properly now: the trunk hops off its stump, slams down in dust and leaves, then splits into logs that tumble and pop",
             "Coins fly out of the logs and up to your coin count",
-            "Chop streak: keep chopping and a counter climbs through eight ranks, from Warming up to Forest's nightmare",
             "Every hit has more weight: a flash where the blade cuts, more wood chips, a camera jolt, and a split-second freeze on big chops",
             "The last tree of a level falls in slow motion",
             "New sounds: wood cracking, trunks landing, leaves rustling, and a note that climbs as the logs pop",
