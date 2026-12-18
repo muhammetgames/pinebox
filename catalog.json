@@ -1,17 +1,17 @@
 {
   "launcher": {
-    "version": "1.7.0"
+    "version": "1.8.0"
   },
   "games": [
     {
       "id": "timber",
       "name": "Timber!",
       "tagline": "Three forests. One giant axe.",
-      "description": "Chop your way through 16,000 trees across three hand-built forests: an overgrown backyard, the snowy Frostpine Valley, and the deep Amazon. Every swing sweeps through the trees, every tree pays out coins, and Bram's Trading Post turns those coins into faster swings, longer reach and bigger axes. Built for TikTok LIVE, with hooks ready for likes and gifts.",
+      "description": "Chop your way through 16,000 trees across three hand-built forests: an overgrown backyard, the snowy Frostpine Valley, and the deep Amazon. Leafy trees, real shadows and a living sky. Every swing sweeps through the trees, every tree pays out coins, and Bram's Trading Post turns those coins into faster swings, longer reach and bigger axes. Built for TikTok LIVE: viewers' gifts change the game while you play.",
       "developer": "StreamForge Games",
-      "version": "1.3.2",
+      "version": "1.6.0",
       "entry": "index.html",
-      "sizeBytes": 272868,
+      "sizeBytes": 348838,
       "accent": "#6be05a",
       "tags": [
         "Casual",
@@ -35,15 +35,60 @@
       ],
       "features": [
         "16,000 trees across The Backyard, Frostpine Valley and The Amazon",
+        "Realistic forests: leafy canopies, bark, tall grass, real shadows, moving clouds and water",
         "Horizontal axe swings that topple whole rows of trees",
         "Upgrades: Swing Speed, Walk Speed, Multi-Chop and Axe Reach",
         "Six axes, from the Rusty Hatchet to the Crystal Cleaver",
-        "Cinematic level intros, night mode and full settings",
         "TikTok LIVE: viewers add trees, remove trees, jail you, reset you or save you",
         "Hold the trees: keep the forest at zero for 15 seconds to win a level",
         "Progress saves automatically"
       ],
       "patchNotes": [
+        {
+          "version": "1.6.0",
+          "date": "Dec 18, 2026",
+          "notes": [
+            "Trees break properly now: the trunk hops off its stump, slams down in dust and leaves, then splits into logs that tumble and pop",
+            "Coins fly out of the logs and up to your coin count",
+            "Chop streak: keep chopping and a counter climbs through eight ranks, from Warming up to Forest's nightmare",
+            "Every hit has more weight: a flash where the blade cuts, more wood chips, a camera jolt, and a split-second freeze on big chops",
+            "The last tree of a level falls in slow motion",
+            "New sounds: wood cracking, trunks landing, leaves rustling, and a note that climbs as the logs pop",
+            "Fixed blue and purple patches inside the snowy pines"
+          ]
+        },
+        {
+          "version": "1.5.1",
+          "date": "Dec 18, 2026",
+          "notes": [
+            "Impact frames redrawn like comic panels: clean black and white shapes, a jagged burst at the point of impact, focus lines, and one frame in a single colour",
+            "Your counters and buttons stay sharp on top of the impact frames",
+            "The 5,000+ tree growth wave now gets impact frames too"
+          ]
+        },
+        {
+          "version": "1.5.0",
+          "date": "Dec 18, 2026",
+          "notes": [
+            "Remove trees: a giant axe swings a full circle through the trees it removes. Bigger gifts bring a bigger axe",
+            "Add trees: a seed falls from the sky and a wave of growth spreads out. Bigger gifts bring a bigger wave",
+            "The trees-left number now rolls quickly to its new value instead of jumping",
+            "The two giants are rebuilt: a walking tree of bark, moss and pines, and a guardian of mossy boulders",
+            "Bram and his Trading Post are rebuilt: no more blocks, with timber, cloth and a real barrel",
+            "Your axe has a proper steel head"
+          ]
+        },
+        {
+          "version": "1.4.0",
+          "date": "Dec 18, 2026",
+          "notes": [
+            "New realistic look: trees have real leaves, needles, palm fronds and bark instead of blocks",
+            "Real shadows from the sun, a sky with moving clouds, and haze in the distance",
+            "Thick grass on the ground, textured soil and snow, reflective water and ice",
+            "Smoother mountains, hills and rocks; shingled roofs and sided walls on the houses",
+            "If the game runs slowly it lowers the Graphics setting by itself. You can still pick your own in Settings"
+          ]
+        },
         {
           "version": "1.3.2",
           "date": "Dec 18, 2026",
@@ -151,7 +196,7 @@
           {
             "id": "remove",
             "name": "Remove trees",
-            "desc": "Trees vanish at once, anywhere in the forest",
+            "desc": "A giant axe cuts them down. More trees, bigger axe",
             "unit": "trees",
             "icon": "stump",
             "good": true,
@@ -206,7 +251,7 @@
           {
             "id": "add",
             "name": "Add trees",
-            "desc": "Trees pop up at once, even past the starting number",
+            "desc": "A wave of growth brings them up, even past the start",
             "unit": "trees",
             "icon": "sprout",
             "good": false,
