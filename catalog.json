@@ -1,6 +1,6 @@
 {
   "launcher": {
-    "version": "1.6.0"
+    "version": "1.7.0"
   },
   "games": [
     {
@@ -8,10 +8,10 @@
       "name": "Timber!",
       "tagline": "Three forests. One giant axe.",
       "description": "Chop your way through 16,000 trees across three hand-built forests: an overgrown backyard, the snowy Frostpine Valley, and the deep Amazon. Every swing sweeps through the trees, every tree pays out coins, and Bram's Trading Post turns those coins into faster swings, longer reach and bigger axes. Built for TikTok LIVE, with hooks ready for likes and gifts.",
-      "developer": "PineBox Games",
-      "version": "1.3.1",
+      "developer": "StreamForge Games",
+      "version": "1.3.2",
       "entry": "index.html",
-      "sizeBytes": 269244,
+      "sizeBytes": 272868,
       "accent": "#6be05a",
       "tags": [
         "Casual",
@@ -44,6 +44,14 @@
         "Progress saves automatically"
       ],
       "patchNotes": [
+        {
+          "version": "1.3.2",
+          "date": "Dec 18, 2026",
+          "notes": [
+            "New chunky font for all text",
+            "Removed the controls box in the bottom left"
+          ]
+        },
         {
           "version": "1.3.1",
           "date": "Dec 18, 2026",
