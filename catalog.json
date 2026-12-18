@@ -1,0 +1,63 @@
+{
+  "launcher": {
+    "version": "1.1.0"
+  },
+  "games": [
+    {
+      "id": "timber",
+      "name": "Timber!",
+      "tagline": "Three forests. One giant axe.",
+      "description": "Chop your way through 16,000 trees across three hand-built forests: an overgrown backyard, the snowy Frostpine Valley, and the deep Amazon. Every swing sweeps through the trees, every tree pays out coins, and Bram's Trading Post turns those coins into faster swings, longer reach and bigger axes. Built for TikTok LIVE, with hooks ready for likes and gifts.",
+      "developer": "PineBox Games",
+      "version": "1.0.0",
+      "entry": "index.html",
+      "sizeBytes": 192676,
+      "accent": "#6be05a",
+      "tags": [
+        "Casual",
+        "Chopping",
+        "3 Levels",
+        "TikTok LIVE ready"
+      ],
+      "hero": [
+        "art/hero-backyard.jpg",
+        "art/hero-frostpine.jpg",
+        "art/hero-amazon.jpg"
+      ],
+      "cover": "art/hero-backyard.jpg",
+      "screenshots": [
+        "art/shot-chop.jpg",
+        "art/shot-shop.jpg",
+        "art/shot-frost.jpg",
+        "art/shot-amazon.jpg",
+        "art/hero-frostpine.jpg",
+        "art/hero-amazon.jpg"
+      ],
+      "features": [
+        "16,000 trees across The Backyard, Frostpine Valley and The Amazon",
+        "Horizontal axe swings that topple whole rows of trees",
+        "Upgrades: Swing Speed, Walk Speed, Multi-Chop and Axe Reach",
+        "Six axes, from the Rusty Hatchet to the Crystal Cleaver",
+        "Cinematic level intros, night mode and full settings",
+        "Progress saves automatically"
+      ],
+      "patchNotes": [
+        {
+          "version": "1.0.0",
+          "date": "Dec 17, 2026",
+          "notes": [
+            "New: Axe Reach upgrade",
+            "Axes now add bonus trees on top of Multi-Chop",
+            "New trees-left counter style",
+            "Eye-level camera and a swing that hits the trees",
+            "Scenery outside every map"
+          ]
+        }
+      ],
+      "baseUrl": "https://raw.githubusercontent.com/muhammetgames/pinebox/main/timber/",
+      "files": [
+        "index.html"
+      ]
+    }
+  ]
+}
