@@ -126,6 +126,8 @@ summary { display: flex; align-items: center; justify-content: space-between; ga
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ''; width: 10px; height: 10px; flex: none; margin-top: -6px; border-right: 2px solid var(--ash); border-bottom: 2px solid var(--ash); transform: rotate(45deg); transition: transform .2s, margin .2s; }
 details[open] summary::after { margin-top: 6px; transform: rotate(225deg); }
+.ask { margin-top: 22px; max-width: 22em; }
+.ask p { margin: 0 0 16px; color: var(--ash); font-size: 15.5px; }
 details p { margin: -4px 0 22px; max-width: 40em; color: var(--ash); font-size: 15.5px; }
 
 /* closing */
@@ -168,7 +170,7 @@ footer .right { margin-left: auto; }
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="img/streamforge.png" alt="">StreamForge</a>
-    <nav aria-label="Sections"><a href="#game">The game</a><a href="#events">Gift events</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
+    <nav aria-label="Sections"><a href="#game">The game</a><a href="#events">Gift events</a><a href="#how">How it works</a><a href="#faq">Questions</a><a data-discord href="" target="_blank" rel="noopener">Discord</a></nav>
     <a class="btn" href="https://github.com/muhammetgames/pinebox/releases/latest/download/StreamForge-Setup.exe">Download launcher</a>
   </div>
 </header>
@@ -281,7 +283,13 @@ footer .right { margin-left: auto; }
 
   <section id="faq">
     <div class="wrap faq">
-      <div><h2>Questions</h2></div>
+      <div>
+        <h2>Questions</h2>
+        <div class="ask" data-discord-box>
+          <p>Something else? Ask on our Discord. It's also where every update is announced.</p>
+          <a class="btn" data-discord href="" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-6l-4.5 3.5V17H5a2 2 0 01-2-2V7a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Join the Discord</a>
+        </div>
+      </div>
       <div>
         <details><summary>Can I share my key with a friend?</summary><p>No. A key works on one PC at a time, and StreamForge checks it with the store. Each streamer needs their own copy.</p></details>
         <details><summary>I got a new PC. How do I move my game?</summary><p>On the old PC, open Timber!’s page in StreamForge and click “Sign out of this PC”. Then enter your key on the new one. If the old PC is gone, open the order link in your receipt email and remove it there.</p></details>
@@ -307,6 +315,7 @@ footer .right { margin-left: auto; }
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/streamforge.png" alt="">StreamForge</a>
     <span>© 2026 StreamForge Games</span>
+    <a data-discord href="" target="_blank" rel="noopener">Discord</a>
     <span class="right">Payments and receipts by <a href="https://polar.sh" rel="noopener">Polar</a></span>
   </div>
 </footer>
@@ -316,6 +325,8 @@ footer .right { margin-left: auto; }
     var h = a.getAttribute('href') || '';
     if (!/^https:\/\//.test(h)) { a.classList.add('off'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent = 'Sales open soon'; }
   });
+  // The Discord links only show once there is an invite link.
+  document.querySelectorAll('[data-discord]').forEach(function (a) { if (!/^https:\/\//.test(a.getAttribute('href') || '')) { var box = a.closest('[data-discord-box]'); (box || a).remove(); } });
   document.querySelectorAll('a[href*="{{"]').forEach(function (a) { a.setAttribute('href', '#how'); });
   // Picture strip: click a small picture to see it large.
   var main = document.getElementById('mainShot'), cap = document.getElementById('shotCap'), thumbs = document.querySelectorAll('.thumbs button');

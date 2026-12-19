@@ -1,0 +1,25 @@
+# Posts in the Discord #updates channel whenever a game update or a launcher release goes out.
+# Needs one repository secret: DISCORD_WEBHOOK (the webhook link from discord-setup-result.txt).
+name: Post updates to Discord
+on:
+  push:
+    branches: [main]
+    paths: [catalog.json]
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Tell Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          EVENT: ${{ github.event_name }}
+          RELEASE_NAME: ${{ github.event.release.name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: python3 .github/post-update.py
