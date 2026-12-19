@@ -1,8 +1,165 @@
 {
   "launcher": {
-    "version": "1.9.0"
+    "version": "1.10.0"
   },
   "games": [
+    {
+      "id": "slime",
+      "name": "Slime Time",
+      "tagline": "One floor. One million slime.",
+      "description": "A giant hall, a floor buried under one million blobs of slime, and you with a squeegee. Walk up one lane and back down the next and watch the counter fall as the floor comes up gleaming. Nothing stands in your way: it is one big flat floor, made to be cleared. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
+      "developer": "StreamForge Games",
+      "version": "1.0.0",
+      "entry": "index.html",
+      "sizeBytes": 229863,
+      "accent": "#49e05a",
+      "minLauncher": "1.10.0",
+      "tags": [
+        "Casual",
+        "Cleaning",
+        "1,000,000 slime",
+        "TikTok LIVE ready"
+      ],
+      "hero": [
+        "art/hero-floor.jpg",
+        "art/hero-king.jpg",
+        "art/hero-suds.jpg"
+      ],
+      "cover": "art/hero-floor.jpg",
+      "screenshots": [
+        "art/shot-push.jpg",
+        "art/shot-comet.jpg",
+        "art/shot-pour.jpg",
+        "art/shot-mega.jpg",
+        "art/shot-jail.jpg",
+        "art/shot-reset.jpg"
+      ],
+      "features": [
+        "One huge flat floor with exactly 1,000,000 slime on it, and nothing in your way",
+        "Push it away with a squeegee: go up one lane, come back down the next",
+        "A counter that is always exact, and a floor that remembers every stripe you cleaned",
+        "TikTok LIVE: viewers remove slime, add slime, jail you, reset the floor or save it",
+        "Eight different shows for gifts: soap bubbles, a scrubbing robot, a soap comet, a tidal wash, slime blobs, a ceiling pour, a slime meteor and a slime wave",
+        "The Slime King resets the floor after a countdown, unless Big Suds is sent to wipe him out",
+        "Keep it clean: hold the floor at zero for 10 seconds to win",
+        "Four slime colors, and progress saves automatically"
+      ],
+      "trail": [
+        {
+          "name": "The floor",
+          "detail": "1,000,000 slime",
+          "image": "art/hero-floor.jpg"
+        },
+        {
+          "name": "The Slime King",
+          "detail": "Resets the floor",
+          "image": "art/hero-king.jpg"
+        },
+        {
+          "name": "Big Suds",
+          "detail": "Saves the floor",
+          "image": "art/hero-suds.jpg"
+        }
+      ],
+      "live": {
+        "actions": [
+          {
+            "id": "remove",
+            "name": "Remove slime",
+            "desc": "Soap bubbles, a scrubbing robot, a soap comet or a tidal wash clears it. More slime, bigger show",
+            "unit": "slime",
+            "icon": "sparkle",
+            "good": true,
+            "default": 1000
+          },
+          {
+            "id": "giant",
+            "name": "Mega squeegee",
+            "desc": "Your squeegee gets more than twice as wide",
+            "unit": "seconds",
+            "icon": "giant",
+            "good": true,
+            "default": 15
+          },
+          {
+            "id": "speed",
+            "name": "Speed boost",
+            "desc": "You walk much faster",
+            "unit": "seconds",
+            "icon": "speed",
+            "good": true,
+            "default": 15
+          },
+          {
+            "id": "save",
+            "name": "Save",
+            "desc": "Sends Big Suds to stop a reset during its countdown, or blocks the next one",
+            "unit": "",
+            "icon": "shield",
+            "good": true,
+            "default": 1,
+            "noAmount": true
+          },
+          {
+            "id": "unjail",
+            "name": "Less jail time",
+            "desc": "Takes seconds off your jail time",
+            "unit": "seconds off",
+            "icon": "key",
+            "good": true,
+            "default": 10
+          },
+          {
+            "id": "add",
+            "name": "Add slime",
+            "desc": "Blobs, a pour from the ceiling, a slime meteor or a slime wave. It can go past one million",
+            "unit": "slime",
+            "icon": "drop",
+            "good": false,
+            "default": 1000
+          },
+          {
+            "id": "jail",
+            "name": "Jail",
+            "desc": "A cage of light drops on you until the timer ends",
+            "unit": "seconds",
+            "icon": "bars",
+            "good": false,
+            "default": 15
+          },
+          {
+            "id": "sticky",
+            "name": "Sticky boots",
+            "desc": "You walk at less than half speed",
+            "unit": "seconds",
+            "icon": "snail",
+            "good": false,
+            "default": 10
+          },
+          {
+            "id": "reset",
+            "name": "Reset the floor",
+            "desc": "The Slime King threatens to cover the whole floor again. Viewers get a countdown to save you.",
+            "unit": "seconds to save",
+            "icon": "reset",
+            "good": false,
+            "default": 60
+          }
+        ],
+        "defaults": [],
+        "renamed": {
+          "slow": "sticky",
+          "mega": "giant"
+        }
+      },
+      "paid": true,
+      "price": "$40",
+      "checkoutUrl": "https://buy.polar.sh/polar_cl_roDqgTIPWvg6XhjtQoA4xr4386BVy9eYeMbkm18cdoS",
+      "baseUrl": "https://raw.githubusercontent.com/muhammetgames/pinebox/main/slime/",
+      "files": [
+        "index.html"
+      ]
+    },
     {
       "id": "timber",
       "name": "Timber!",
