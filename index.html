@@ -10,119 +10,131 @@
 @font-face { font-family: 'Big Shoulders'; src: url('fonts/bigshoulders.woff') format('woff'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'DM Sans'; src: url('fonts/dmsans.woff') format('woff'); font-weight: 400 700; font-display: swap; }
 :root {
-  --coal: #0e0d11; --bg: #141318; --iron: #1c1b21; --steel: #26252d;
+  --coal: #0e0d11; --bg: #131217; --iron: #1b1a20; --steel: #26252d;
   --bone: #f4efe6; --ash: #aca7b3; --smoke: #7d7885;
-  --ember: #ff6b2c; --ember-2: #ff8a3d; --glow: #ffb23e; --quench: #45d6a2; --rust: #ff6a5c;
-  --line: rgba(255, 255, 255, .08); --line-2: rgba(255, 255, 255, .14);
+  --ember: #ff6b2c; --ember-2: #ff8a3d; --quench: #45d6a2; --rust: #ff6a5c;
+  --line: rgba(255, 255, 255, .08); --line-2: rgba(255, 255, 255, .15);
   --display: 'Big Shoulders', 'Arial Narrow', sans-serif; --sans: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
-  --wrap: 1180px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 body { margin: 0; background: var(--bg); color: var(--bone); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 6px; }
-.wrap { width: min(var(--wrap), 100% - 48px); margin: 0 auto; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: min(1140px, 100% - 48px); margin: 0 auto; }
 
 /* header */
-header { position: sticky; top: 0; z-index: 10; background: rgba(14, 13, 17, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-.bar { display: flex; align-items: center; gap: 34px; height: 68px; }
+header { position: sticky; top: 0; z-index: 10; background: rgba(14, 13, 17, .84); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 38px; height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 27px/1 var(--display); letter-spacing: .2px; }
 .brand img { width: 32px; height: 32px; }
-nav { display: flex; gap: 26px; }
-nav a { color: var(--ash); text-decoration: none; font-size: 15px; font-weight: 500; }
+nav { display: flex; gap: 28px; }
+nav a { color: var(--ash); text-decoration: none; font-size: 15px; font-weight: 500; transition: color .15s; }
 nav a:hover { color: var(--bone); }
 .bar .btn { margin-left: auto; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .06); color: var(--bone); font: 600 15px/1 var(--sans); text-decoration: none; cursor: pointer; white-space: nowrap; }
-.btn:hover { background: rgba(255, 255, 255, .11); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .05); color: var(--bone); font: 600 15px/1 var(--sans); text-decoration: none; cursor: pointer; white-space: nowrap; transition: background .15s, filter .15s; }
+.btn:hover { background: rgba(255, 255, 255, .1); }
 .btn svg { width: 18px; height: 18px; flex: none; }
-.btn.hot { border-color: transparent; background: linear-gradient(180deg, var(--ember-2), #ff5a1c); color: #1c0d05; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 28px -10px rgba(255, 107, 44, .7); }
+.btn.hot { border-color: transparent; background: linear-gradient(180deg, var(--ember-2), #ff5a1c); color: #1c0d05; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 12px 30px -12px rgba(255, 107, 44, .75); }
 .btn.hot:hover { filter: brightness(1.07); }
-.btn.big { height: 56px; padding: 0 26px; font-size: 16.5px; border-radius: 14px; }
+.btn.big { height: 56px; padding: 0 28px; font-size: 16.5px; border-radius: 14px; }
+.btn.wide { width: 100%; }
 .btn.off { pointer-events: none; opacity: .6; box-shadow: none; }
 
 /* hero */
-.hero { position: relative; padding: 76px 0 128px; overflow: hidden; }
-.hero::before { content: ''; position: absolute; inset: auto -10% -40% -10%; height: 70%; background: radial-gradient(ellipse at 60% 100%, rgba(255, 107, 44, .16), transparent 65%); pointer-events: none; }
-.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 56px; align-items: center; }
-h1 { margin: 0; font: 700 clamp(56px, 7.4vw, 100px)/.9 var(--display); letter-spacing: -.5px; }
-.lede { max-width: 31em; margin: 22px 0 32px; color: var(--ash); font-size: 19px; line-height: 1.55; }
+.hero { position: relative; padding: 84px 0 150px; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: auto -10% -45% -10%; height: 75%; background: radial-gradient(ellipse at 62% 100%, rgba(255, 107, 44, .15), transparent 65%); pointer-events: none; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+h1 { margin: 0; font: 700 clamp(58px, 7.6vw, 104px)/.88 var(--display); letter-spacing: -.5px; }
+.lede { max-width: 30em; margin: 24px 0 34px; color: var(--ash); font-size: 19px; line-height: 1.55; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.fine { margin: 16px 0 0; color: var(--smoke); font-size: 14px; }
+.ticks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 26px 0 0; padding: 0; list-style: none; color: var(--ash); font-size: 14.5px; }
+.ticks li { display: flex; align-items: center; gap: 8px; }
+.ticks svg { width: 16px; height: 16px; color: var(--quench); flex: none; }
 
 /* the stream picture with gifts landing on it */
 .stage { position: relative; }
-.stage .shot { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; border: 1px solid var(--line-2); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8); }
+.stage .shot { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; border: 1px solid var(--line-2); box-shadow: 0 44px 90px -34px rgba(0, 0, 0, .85); }
 .live-tag { position: absolute; top: 16px; right: 16px; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border-radius: 8px; background: #ff3b5c; color: #fff; font-size: 13px; font-weight: 700; }
 .live-tag i { width: 7px; height: 7px; border-radius: 50%; background: #fff; }
-.feed { position: absolute; left: -44px; bottom: -64px; display: grid; gap: 9px; width: min(318px, 70%); margin: 0; padding: 0; list-style: none; }
-.feed li { display: grid; grid-template-columns: 36px 1fr; gap: 11px; align-items: start; padding: 11px 14px 12px 11px; border-radius: 16px; background: rgba(20, 19, 24, .9); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 16px 40px -14px rgba(0, 0, 0, .7); }
+.feed { position: absolute; left: -40px; bottom: -72px; display: grid; gap: 9px; width: min(316px, 70%); margin: 0; padding: 0; list-style: none; }
+.feed li { display: grid; grid-template-columns: 36px 1fr; gap: 11px; align-items: start; padding: 11px 14px 12px 11px; border-radius: 16px; background: rgba(22, 21, 27, .92); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .75); }
 .feed li:nth-child(2) { margin-left: 24px; }
 .feed .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #1a1014; }
-.feed b { font-size: 14.5px; }
-.feed .gift { color: var(--ash); font-size: 14.5px; }
+.feed b, .feed .gift { font-size: 14.5px; }
+.feed .gift { color: var(--ash); }
 .feed .then { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.4; }
 .then.good { color: var(--quench); } .then.bad { color: #ff9c90; }
 
 /* sections */
-section { padding: 84px 0; border-top: 1px solid var(--line); }
-h2 { margin: 0; font: 700 clamp(40px, 4.6vw, 58px)/1 var(--display); }
-.sub { margin: 12px 0 0; max-width: 38em; color: var(--ash); font-size: 17px; }
-.head { margin-bottom: 36px; }
+section { padding: 96px 0; }
+section + section { border-top: 1px solid var(--line); }
+h2 { margin: 0; font: 700 clamp(42px, 4.8vw, 60px)/1 var(--display); }
+.sub { margin: 14px 0 0; max-width: 36em; color: var(--ash); font-size: 17px; }
+.head { margin-bottom: 44px; }
 
-/* games */
-.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
-.card { display: flex; flex-direction: column; border-radius: 20px; background: var(--iron); border: 1px solid var(--line); overflow: hidden; }
-.card .pic { position: relative; }
-.card .pic img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.badge { position: absolute; right: 14px; bottom: 14px; height: 28px; padding: 0 12px; border-radius: 8px; display: inline-flex; align-items: center; background: var(--bone); color: var(--coal); font-size: 13px; font-weight: 700; }
-.card .body { display: flex; flex-direction: column; flex: 1; padding: 22px 22px 22px; }
-.card h3 { margin: 0; font: 700 34px/1 var(--display); }
-.card p { margin: 10px 0 16px; color: var(--ash); font-size: 15px; }
-.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
-.tags span { height: 28px; padding: 0 11px; display: inline-flex; align-items: center; border-radius: 8px; background: var(--steel); color: #d9d4de; font-size: 13px; font-weight: 500; }
-.buyrow { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
-.price { font: 700 36px/1 var(--display); }
-.price small { display: block; margin-top: 4px; color: var(--smoke); font: 500 12.5px/1 var(--sans); }
-.buyrow .btn.hot { margin-left: auto; }
-.card.next { justify-content: center; padding: 34px; background: transparent; border: 1.5px dashed var(--line-2); }
-.card.next h3 { color: var(--ash); }
-.card.next p { margin-bottom: 0; color: var(--smoke); }
+/* the game */
+.game { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 52px; align-items: start; }
+.viewer .main { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; border: 1px solid var(--line-2); background: var(--iron); }
+.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+.thumbs button { padding: 0; border: 0; border-radius: 10px; background: none; overflow: hidden; cursor: pointer; opacity: .7; outline: 2px solid transparent; outline-offset: 2px; transition: opacity .15s, outline-color .15s; }
+.thumbs button:hover { opacity: .85; }
+.thumbs button[aria-pressed="true"] { opacity: 1; outline-color: var(--ember); }
+.thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.cap { margin: 12px 2px 0; color: var(--smoke); font-size: 14px; min-height: 22px; }
+.out { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; margin-bottom: 14px; border-radius: 8px; background: rgba(69, 214, 162, .13); color: var(--quench); font-size: 13px; font-weight: 700; }
+.info h3 { margin: 0; font: 700 56px/1 var(--display); }
+.info > p { margin: 14px 0 22px; color: var(--ash); font-size: 16.5px; }
+.facts { margin: 0 0 28px; padding: 0; list-style: none; display: grid; gap: 11px; font-size: 15.5px; }
+.facts li { display: flex; gap: 11px; align-items: flex-start; }
+.facts svg { width: 18px; height: 18px; margin-top: 3px; color: var(--quench); flex: none; }
+.buy { padding: 22px; border-radius: 18px; background: var(--iron); border: 1px solid var(--line); }
+.buy .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.buy .top span { color: var(--ash); font-size: 14px; }
+.buy .top .price { color: var(--bone); font: 700 46px/1 var(--display); }
+.buy small { display: block; margin-top: 13px; color: var(--smoke); font-size: 13.5px; text-align: center; }
+.more { margin: 44px 0 0; color: var(--smoke); font-size: 15px; }
 
-/* events */
-.ev-cols { display: grid; grid-template-columns: 1.65fr 1fr; gap: 34px; }
-.ev-cols h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--ash); }
+/* events: two plain lists */
+.ev-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.ev-cols h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 16px; font-weight: 700; }
 .ev-cols h3 i { width: 9px; height: 9px; border-radius: 50%; }
-.ev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
-.ev { padding: 15px 16px 16px; border-radius: 14px; background: var(--iron); border: 1px solid var(--line); border-left: 3px solid var(--c); }
-.ev b { display: block; font-size: 15.5px; }
-.ev span { display: block; margin-top: 3px; color: var(--ash); font-size: 14px; line-height: 1.45; }
-.good { --c: var(--quench); } .bad { --c: var(--rust); }
-.ev-cols .bad .ev-grid { grid-template-columns: 1fr; }
-.ev-note { margin: 22px 0 0; color: var(--smoke); font-size: 14.5px; }
+.ev-list { margin: 0; padding: 0; list-style: none; }
+.ev-list li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.ev-list b { font-weight: 600; }
+.ev-list span { color: var(--ash); }
+.note { margin: 28px 0 0; padding: 18px 20px; border-radius: 14px; background: var(--iron); border: 1px solid var(--line); color: var(--ash); font-size: 15px; }
+.note b { color: var(--bone); }
 
 /* steps */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
-.steps li { counter-increment: s; padding: 26px 24px 26px; border-radius: 20px; background: var(--iron); border: 1px solid var(--line); }
-.steps li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 12px; background: rgba(255, 107, 44, .13); color: var(--ember-2); font: 700 26px/1 var(--display); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; padding-top: 22px; border-top: 2px solid var(--line-2); }
+.steps li::before { content: counter(s); display: block; margin-bottom: 10px; color: var(--ember-2); font: 700 54px/1 var(--display); }
 .steps h3 { margin: 0 0 6px; font-size: 19px; }
-.steps p { margin: 0; color: var(--ash); font-size: 15px; }
+.steps p { margin: 0; color: var(--ash); font-size: 15.5px; }
 
-/* faq */
-.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 56px; }
+/* questions */
+.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 64px; }
 details { border-bottom: 1px solid var(--line); }
 details:first-child { border-top: 1px solid var(--line); }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 2px; cursor: pointer; list-style: none; font-size: 17px; font-weight: 600; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: ''; width: 11px; height: 11px; flex: none; border-right: 2px solid var(--ash); border-bottom: 2px solid var(--ash); margin-top: -6px; transform: rotate(45deg); transition: transform .2s, margin .2s; }
+summary::after { content: ''; width: 10px; height: 10px; flex: none; margin-top: -6px; border-right: 2px solid var(--ash); border-bottom: 2px solid var(--ash); transform: rotate(45deg); transition: transform .2s, margin .2s; }
 details[open] summary::after { margin-top: 6px; transform: rotate(225deg); }
 details p { margin: -4px 0 22px; max-width: 40em; color: var(--ash); font-size: 15.5px; }
 
-footer { padding: 34px 0 44px; border-top: 1px solid var(--line); color: var(--smoke); font-size: 14px; }
+/* closing */
+.close { padding: 0 0 96px; border: 0 !important; }
+.band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px; padding: 44px 48px; border-radius: 26px; background: radial-gradient(ellipse at 100% 120%, rgba(255, 107, 44, .22), transparent 60%), var(--iron); border: 1px solid var(--line-2); }
+.band h2 { font-size: clamp(38px, 4.2vw, 52px); }
+.band p { margin: 8px 0 0; color: var(--ash); }
+
+footer { padding: 30px 0 42px; border-top: 1px solid var(--line); color: var(--smoke); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
 footer .brand { font-size: 22px; color: var(--bone); }
 footer .brand img { width: 26px; height: 26px; }
@@ -130,27 +142,33 @@ footer a { color: var(--ash); }
 footer .right { margin-left: auto; }
 
 @media (max-width: 980px) {
-  .hero .wrap, .faq { grid-template-columns: 1fr; }
-  .hero { padding-top: 54px; }
+  .hero .wrap, .game, .faq, .ev-cols { grid-template-columns: 1fr; }
+  .hero { padding: 56px 0 130px; }
   .feed { left: 14px; }
-  .ev-cols { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; }
+  .game { gap: 34px; } .ev-cols { gap: 44px; } .faq { gap: 30px; }
+  .steps { grid-template-columns: 1fr; gap: 30px; }
 }
 @media (max-width: 720px) {
   nav { display: none; }
   .bar .btn { height: 40px; padding: 0 14px; font-size: 14px; }
+  .hero { padding-bottom: 64px; }
   .feed { position: static; width: 100%; margin-top: 14px; }
   .feed li:nth-child(2) { margin-left: 0; }
-  section { padding: 64px 0; }
+  section { padding: 68px 0; }
+  .info h3 { font-size: 46px; }
+  .ev-list li { grid-template-columns: 1fr; gap: 2px; }
+  .band { padding: 32px 26px; }
+  .close { padding-bottom: 68px; }
   footer .right { margin-left: 0; }
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="img/streamforge.png" alt="">StreamForge</a>
-    <nav aria-label="Sections"><a href="#games">Games</a><a href="#events">Gift events</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
+    <nav aria-label="Sections"><a href="#game">The game</a><a href="#events">Gift events</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
     <a class="btn" href="https://github.com/muhammetgames/pinebox/releases/latest/download/StreamForge-Setup.exe">Download launcher</a>
   </div>
 </header>
@@ -165,7 +183,11 @@ footer .right { margin-left: auto; }
           <a class="btn hot big" data-buy href="https://buy.polar.sh/polar_cl_6hhMW8N53yku3w1ptVjU0sST9OrnRHZxPvRLc0JaGPG">Buy Timber! for $40</a>
           <a class="btn big" href="#how">How it works</a>
         </div>
-        <p class="fine">For Windows 10 and 11. The launcher is free; games unlock with a key.</p>
+        <ul class="ticks">
+          <li><svg><use href="#tick"/></svg>Pay once</li>
+          <li><svg><use href="#tick"/></svg>Free updates</li>
+          <li><svg><use href="#tick"/></svg>Windows 10 and 11</li>
+        </ul>
       </div>
       <div class="stage">
         <img class="shot" src="timber/art/shot-chop.jpg" alt="Timber! being played: an axe swinging through a forest, with the trees-left counter at the top" width="1280" height="720">
@@ -179,59 +201,70 @@ footer .right { margin-left: auto; }
     </div>
   </div>
 
-  <section id="games">
+  <section id="game">
     <div class="wrap">
-      <div class="head"><h2>Games</h2><p class="sub">Buy once, play on your PC in the StreamForge launcher. Updates are free.</p></div>
-      <div class="games">
-        <article class="card">
-          <div class="pic"><img src="timber/art/hero-backyard.jpg" alt="The Backyard, the first forest in Timber!" loading="lazy" width="1280" height="720"><span class="badge">Out now</span></div>
-          <div class="body">
-            <h3>Timber!</h3>
-            <p>Chop through 16,000 trees across three forests while your chat adds trees, drops you in jail, or sends a giant to regrow everything.</p>
-            <div class="tags"><span>TikTok LIVE</span><span>12 gift events</span><span>3 forests</span><span>Upgrades and axes</span></div>
-            <div class="buyrow">
-              <div class="price">$40<small>One-time, for one PC</small></div>
-              <a class="btn" href="#events">See events</a>
-              <a class="btn hot" data-buy href="https://buy.polar.sh/polar_cl_6hhMW8N53yku3w1ptVjU0sST9OrnRHZxPvRLc0JaGPG">Buy now</a>
-            </div>
+      <div class="game">
+        <div class="viewer">
+          <img class="main" id="mainShot" src="timber/art/hero-backyard.jpg" alt="The Backyard, the first forest in Timber!" width="1280" height="720" loading="lazy">
+          <div class="thumbs" role="group" aria-label="Pictures of Timber!">
+            <button type="button" aria-pressed="true" data-src="timber/art/hero-backyard.jpg" data-cap="The Backyard: 1,000 trees"><img src="timber/art/hero-backyard.jpg" alt="The Backyard" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="timber/art/hero-frostpine.jpg" data-cap="Frostpine Valley: 5,000 trees"><img src="timber/art/hero-frostpine.jpg" alt="Frostpine Valley" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="timber/art/hero-amazon.jpg" data-cap="The Amazon: 10,000 trees"><img src="timber/art/hero-amazon.jpg" alt="The Amazon" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="timber/art/shot-chop.jpg" data-cap="One swing takes down a whole row"><img src="timber/art/shot-chop.jpg" alt="Chopping" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="timber/art/shot-shop.jpg" data-cap="Bram’s Trading Post: upgrades and axes"><img src="timber/art/shot-shop.jpg" alt="Bram’s Trading Post" loading="lazy" width="320" height="180"></button>
           </div>
-        </article>
-        <article class="card next">
-          <h3>Next game</h3>
-          <p>Something new is being made. It will show up in the same launcher, next to Timber!.</p>
-        </article>
+          <p class="cap" id="shotCap">The Backyard: 1,000 trees</p>
+        </div>
+        <div class="info">
+          <span class="out">Out now</span>
+          <h3>Timber!</h3>
+          <p>Chop through three forests while your chat adds trees, drops you in jail, or sends a giant to regrow everything.</p>
+          <ul class="facts">
+            <li><svg><use href="#tick"/></svg>16,000 trees across three forests</li>
+            <li><svg><use href="#tick"/></svg>12 events you can tie to any TikTok gift</li>
+            <li><svg><use href="#tick"/></svg>The viewer’s name shows on everything they set off</li>
+            <li><svg><use href="#tick"/></svg>Upgrades and six axes to buy with coins</li>
+            <li><svg><use href="#tick"/></svg>Your progress saves by itself</li>
+          </ul>
+          <div class="buy">
+            <div class="top"><span class="price">$40</span><span>One-time, for one PC</span></div>
+            <a class="btn hot big wide" data-buy href="https://buy.polar.sh/polar_cl_6hhMW8N53yku3w1ptVjU0sST9OrnRHZxPvRLc0JaGPG">Buy now</a>
+            <small>Your license key arrives by email in a minute.</small>
+          </div>
+        </div>
       </div>
+      <p class="more">More games are being made. They will show up in the same launcher, next to Timber!.</p>
     </div>
   </section>
 
   <section id="events">
     <div class="wrap">
-      <div class="head"><h2>What viewers can do in Timber!</h2><p class="sub">You choose which gift sets off which event, and how big it is, right in the launcher.</p></div>
+      <div class="head"><h2>What viewers can do</h2><p class="sub">Twelve events in Timber!. You choose which gift sets off which one, and how big it is.</p></div>
       <div class="ev-cols">
-        <div class="good">
+        <div>
           <h3><i style="background:var(--quench)"></i>Helps you</h3>
-          <div class="ev-grid">
-            <div class="ev"><b>Lightning strike</b><span>Knocks down the trees right next to you.</span></div>
-            <div class="ev"><b>Lightning storm</b><span>Strikes land all around you.</span></div>
-            <div class="ev"><b>Remove trees</b><span>A giant axe sweeps through. More trees, bigger axe.</span></div>
-            <div class="ev"><b>Give coins</b><span>Coins to spend at Bram’s Trading Post.</span></div>
-            <div class="ev"><b>Speed boost</b><span>You walk and run much faster.</span></div>
-            <div class="ev"><b>Giant axe</b><span>Your axe reaches almost twice as far.</span></div>
-            <div class="ev"><b>Save</b><span>Stops a reset during its countdown, or blocks the next one.</span></div>
-            <div class="ev"><b>Less jail time</b><span>Takes seconds off your jail time.</span></div>
-          </div>
+          <ul class="ev-list">
+            <li><b>Lightning strike</b><span>Knocks down the trees right next to you.</span></li>
+            <li><b>Lightning storm</b><span>Strikes land all around you.</span></li>
+            <li><b>Remove trees</b><span>A giant axe sweeps through. More trees, bigger axe.</span></li>
+            <li><b>Give coins</b><span>Coins to spend at Bram’s Trading Post.</span></li>
+            <li><b>Speed boost</b><span>You walk and run much faster.</span></li>
+            <li><b>Giant axe</b><span>Your axe reaches almost twice as far.</span></li>
+            <li><b>Save</b><span>Stops a reset during its countdown, or blocks the next one.</span></li>
+            <li><b>Less jail time</b><span>Takes seconds off your jail time.</span></li>
+          </ul>
         </div>
-        <div class="bad">
+        <div>
           <h3><i style="background:var(--rust)"></i>Makes it harder</h3>
-          <div class="ev-grid">
-            <div class="ev"><b>Reset the forest</b><span>A giant rises behind the mountains. Viewers get 60 seconds to save you.</span></div>
-            <div class="ev"><b>Add trees</b><span>A wave of growth, even past the starting number.</span></div>
-            <div class="ev"><b>Jail</b><span>A cage drops on you until the timer ends.</span></div>
-            <div class="ev"><b>Slow motion</b><span>You walk at half speed.</span></div>
-          </div>
+          <ul class="ev-list">
+            <li><b>Reset the forest</b><span>A giant rises behind the mountains. Viewers get 60 seconds to save you.</span></li>
+            <li><b>Add trees</b><span>A wave of growth, even past the starting number.</span></li>
+            <li><b>Jail</b><span>A cage drops on you until the timer ends.</span></li>
+            <li><b>Slow motion</b><span>You walk at half speed.</span></li>
+          </ul>
+          <p class="note"><b>Not only gifts.</b> Likes, follows, shares and chat words can set off events too.</p>
         </div>
       </div>
-      <p class="ev-note">Likes, follows, shares and chat words can set off events too.</p>
     </div>
   </section>
 
@@ -243,13 +276,12 @@ footer .right { margin-left: auto; }
         <li><h3>Install StreamForge</h3><p>Download the free launcher, open it, click Unlock on Timber! and paste your key.</p></li>
         <li><h3>Go live</h3><p>Type your TikTok username on the LIVE page, start Timber!, and pick what each gift does.</p></li>
       </ol>
-      <div class="ctas" style="margin-top:30px"><a class="btn hot" data-buy href="https://buy.polar.sh/polar_cl_6hhMW8N53yku3w1ptVjU0sST9OrnRHZxPvRLc0JaGPG">Buy Timber! for $40</a><a class="btn" href="https://github.com/muhammetgames/pinebox/releases/latest/download/StreamForge-Setup.exe">Download launcher</a></div>
     </div>
   </section>
 
   <section id="faq">
     <div class="wrap faq">
-      <div><h2>Questions</h2><p class="sub">The short answers.</p></div>
+      <div><h2>Questions</h2></div>
       <div>
         <details><summary>Can I share my key with a friend?</summary><p>No. A key works on one PC at a time, and StreamForge checks it with the store. Each streamer needs their own copy.</p></details>
         <details><summary>I got a new PC. How do I move my game?</summary><p>On the old PC, open Timber!’s page in StreamForge and click “Sign out of this PC”. Then enter your key on the new one. If the old PC is gone, open the order link in your receipt email and remove it there.</p></details>
@@ -257,6 +289,15 @@ footer .right { margin-left: auto; }
         <details><summary>Do I need TikFinity?</summary><p>No. StreamForge connects to your LIVE with just your TikTok username. If you already use TikFinity, StreamForge can use it instead.</p></details>
         <details><summary>Windows says it “protected your PC”</summary><p>Click “More info”, then “Run anyway”. Windows shows this for new apps from small studios.</p></details>
         <details><summary>Does it work on Mac or on my phone?</summary><p>Not yet. StreamForge runs on Windows 10 and 11.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <div class="band">
+        <div><h2>Ready to go live?</h2><p>Get Timber!, install the launcher, and let your chat loose.</p></div>
+        <div class="ctas"><a class="btn hot big" data-buy href="https://buy.polar.sh/polar_cl_6hhMW8N53yku3w1ptVjU0sST9OrnRHZxPvRLc0JaGPG">Buy Timber! for $40</a><a class="btn big" href="https://github.com/muhammetgames/pinebox/releases/latest/download/StreamForge-Setup.exe">Download launcher</a></div>
       </div>
     </div>
   </section>
@@ -276,6 +317,14 @@ footer .right { margin-left: auto; }
     if (!/^https:\/\//.test(h)) { a.classList.add('off'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent = 'Sales open soon'; }
   });
   document.querySelectorAll('a[href*="{{"]').forEach(function (a) { a.setAttribute('href', '#how'); });
+  // Picture strip: click a small picture to see it large.
+  var main = document.getElementById('mainShot'), cap = document.getElementById('shotCap'), thumbs = document.querySelectorAll('.thumbs button');
+  thumbs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      thumbs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      main.src = b.dataset.src; main.alt = b.querySelector('img').alt; cap.textContent = b.dataset.cap;
+    });
+  });
 </script>
 </body>
 </html>
