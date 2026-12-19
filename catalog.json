@@ -1,6 +1,6 @@
 {
   "launcher": {
-    "version": "1.10.0"
+    "version": "1.10.1"
   },
   "games": [
     {
@@ -153,7 +153,7 @@
         }
       },
       "paid": true,
-      "price": "$40",
+      "price": "$39.99",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_roDqgTIPWvg6XhjtQoA4xr4386BVy9eYeMbkm18cdoS",
       "baseUrl": "https://raw.githubusercontent.com/muhammetgames/pinebox/main/slime/",
       "files": [
@@ -336,7 +336,7 @@
         }
       },
       "paid": true,
-      "price": "$40",
+      "price": "$39.99",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_6hhMW8N53yku3w1ptVjU0sST9OrnRHZxPvRLc0JaGPG",
       "baseUrl": "https://raw.githubusercontent.com/muhammetgames/pinebox/main/timber/",
       "files": [
