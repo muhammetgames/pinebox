@@ -9,9 +9,9 @@
       "tagline": "One floor. One million slime.",
       "description": "A giant hall, a floor buried under one million blobs of slime, and you with a squeegee. Walk up one lane and back down the next and watch the counter fall as the floor comes up gleaming. Nothing stands in your way: it is one big flat floor, made to be cleared. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "entry": "index.html",
-      "sizeBytes": 236403,
+      "sizeBytes": 261194,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
@@ -36,12 +36,13 @@
       ],
       "features": [
         "One huge flat floor with exactly 1,000,000 slime on it, and nothing in your way. Go past a million and the floor grows",
-        "Hold the left mouse button to put the squeegee down, then push: up one lane, back down the next",
+        "Hold the left mouse button to put the squeegee down, then push: up one lane, back down the next. Hold Shift to run",
         "A counter that is always exact, and a floor that remembers every stripe you cleaned",
+        "Thick glossy slime that rolls up in front of the blade, a wet shine left behind it, and a hall that bubbles, drips and glows",
         "TikTok LIVE: viewers remove slime, add slime, jail you, reset the floor or save it",
         "Eight different shows for gifts: soap bubbles, a scrubbing robot, a soap comet, a tidal wash, slime blobs, a ceiling pour, a slime meteor and a slime wave",
         "The Slime King resets the floor after a countdown, unless Big Suds is sent to wipe him out",
-        "Keep it clean: hold the floor at zero for 10 seconds to win",
+        "Keep it clean: hold the floor at zero for 15 seconds to win",
         "Four slime colors, and progress saves automatically"
       ],
       "trail": [
