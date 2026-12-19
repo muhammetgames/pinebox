@@ -20,7 +20,8 @@
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 body { margin: 0; background: var(--bg); color: var(--bone); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; height: auto; }
+img, video { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 8px; }
@@ -81,7 +82,17 @@ h2 { margin: 0; font: 700 clamp(42px, 4.8vw, 60px)/1 var(--display); }
 /* the game */
 .game { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 52px; align-items: start; }
 .viewer .main { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; border: 1px solid var(--line-2); background: var(--iron); }
-.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+.player { position: relative; }
+.player video.main { background: #000; }
+.bigplay { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; border-radius: 18px; background: linear-gradient(180deg, rgba(14, 13, 17, 0) 45%, rgba(14, 13, 17, .6)); cursor: pointer; }
+.bigplay span { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(180deg, var(--ember-2), #ff5a1c); color: #1c0d05; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 18px 40px -12px rgba(255, 107, 44, .8); transition: transform .15s; }
+.bigplay:hover span { transform: scale(1.07); }
+.bigplay svg { width: 34px; height: 34px; margin-left: 5px; }
+.bigplay em { position: absolute; left: 18px; bottom: 15px; font-style: normal; font-size: 14.5px; font-weight: 600; }
+.thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 12px; }
+.thumbs button { position: relative; }
+.thumbs .pl { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(14, 13, 17, .35); }
+.thumbs .pl svg { width: 22px; height: 22px; color: #fff; }
 .thumbs button { padding: 0; border: 0; border-radius: 10px; background: none; overflow: hidden; cursor: pointer; opacity: .7; outline: 2px solid transparent; outline-offset: 2px; transition: opacity .15s, outline-color .15s; }
 .thumbs button:hover { opacity: .85; }
 .thumbs button[aria-pressed="true"] { opacity: 1; outline-color: var(--ember); }
@@ -158,6 +169,8 @@ footer .right { margin-left: auto; }
   .feed li:nth-child(2) { margin-left: 0; }
   section { padding: 68px 0; }
   .info h3 { font-size: 46px; }
+  .thumbs { grid-template-columns: repeat(3, 1fr); }
+  .bigplay span { width: 66px; height: 66px; } .bigplay svg { width: 27px; height: 27px; }
   .ev-list li { grid-template-columns: 1fr; gap: 2px; }
   .band { padding: 32px 26px; }
   .close { padding-bottom: 68px; }
@@ -166,7 +179,7 @@ footer .right { margin-left: auto; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 001.5.86l12.5-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z" fill="currentColor"/></symbol></svg>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="img/streamforge.png" alt="">StreamForge</a>
@@ -183,7 +196,7 @@ footer .right { margin-left: auto; }
         <p class="lede">StreamForge games react to your TikTok LIVE. Every gift, like and follow does something on screen, with the viewer’s name on it.</p>
         <div class="ctas">
           <a class="btn hot big" data-buy href="https://buy.polar.sh/polar_cl_6hhMW8N53yku3w1ptVjU0sST9OrnRHZxPvRLc0JaGPG">Buy Timber! for $40</a>
-          <a class="btn big" href="#how">How it works</a>
+          <a class="btn big" href="#game" data-trailer><svg aria-hidden="true"><use href="#play"/></svg>Watch the trailer</a>
         </div>
         <ul class="ticks">
           <li><svg><use href="#tick"/></svg>Pay once</li>
@@ -207,15 +220,23 @@ footer .right { margin-left: auto; }
     <div class="wrap">
       <div class="game">
         <div class="viewer">
-          <img class="main" id="mainShot" src="timber/art/hero-backyard.jpg" alt="The Backyard, the first forest in Timber!" width="1280" height="720" loading="lazy">
-          <div class="thumbs" role="group" aria-label="Pictures of Timber!">
-            <button type="button" aria-pressed="true" data-src="timber/art/hero-backyard.jpg" data-cap="The Backyard: 1,000 trees"><img src="timber/art/hero-backyard.jpg" alt="The Backyard" loading="lazy" width="320" height="180"></button>
+          <div class="player" id="player">
+            <video class="main" id="trailer" controls playsinline preload="none" poster="img/trailer-poster.jpg" width="1280" height="720" aria-label="Timber! trailer">
+              <source src="video/timber-trailer.mp4" type="video/mp4">
+              <a href="video/timber-trailer.mp4">Download the trailer</a>
+            </video>
+            <button class="bigplay" id="bigPlay" type="button" aria-label="Play the Timber! trailer"><span><svg aria-hidden="true"><use href="#play"/></svg></span><em>Trailer, 56 seconds</em></button>
+          </div>
+          <img class="main" id="mainShot" src="timber/art/hero-backyard.jpg" alt="The Backyard, the first forest in Timber!" width="1280" height="720" loading="lazy" hidden>
+          <div class="thumbs" role="group" aria-label="Trailer and pictures of Timber!">
+            <button type="button" aria-pressed="true" data-video data-cap="Trailer: 56 seconds, with sound"><img src="img/trailer-poster.jpg" alt="Trailer" loading="lazy" width="320" height="180"><span class="pl"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+            <button type="button" aria-pressed="false" data-src="timber/art/hero-backyard.jpg" data-cap="The Backyard: 1,000 trees"><img src="timber/art/hero-backyard.jpg" alt="The Backyard" loading="lazy" width="320" height="180"></button>
             <button type="button" aria-pressed="false" data-src="timber/art/hero-frostpine.jpg" data-cap="Frostpine Valley: 5,000 trees"><img src="timber/art/hero-frostpine.jpg" alt="Frostpine Valley" loading="lazy" width="320" height="180"></button>
             <button type="button" aria-pressed="false" data-src="timber/art/hero-amazon.jpg" data-cap="The Amazon: 10,000 trees"><img src="timber/art/hero-amazon.jpg" alt="The Amazon" loading="lazy" width="320" height="180"></button>
             <button type="button" aria-pressed="false" data-src="timber/art/shot-chop.jpg" data-cap="One swing takes down a whole row"><img src="timber/art/shot-chop.jpg" alt="Chopping" loading="lazy" width="320" height="180"></button>
             <button type="button" aria-pressed="false" data-src="timber/art/shot-shop.jpg" data-cap="Bram’s Trading Post: upgrades and axes"><img src="timber/art/shot-shop.jpg" alt="Bram’s Trading Post" loading="lazy" width="320" height="180"></button>
           </div>
-          <p class="cap" id="shotCap">The Backyard: 1,000 trees</p>
+          <p class="cap" id="shotCap">Trailer: 56 seconds, with sound</p>
         </div>
         <div class="info">
           <span class="out">Out now</span>
@@ -328,14 +349,23 @@ footer .right { margin-left: auto; }
   // The Discord links only show once there is an invite link.
   document.querySelectorAll('[data-discord]').forEach(function (a) { if (!/^https:\/\//.test(a.getAttribute('href') || '')) { var box = a.closest('[data-discord-box]'); (box || a).remove(); } });
   document.querySelectorAll('a[href*="{{"]').forEach(function (a) { a.setAttribute('href', '#how'); });
-  // Picture strip: click a small picture to see it large.
+  // Trailer and picture strip: the trailer shows first; click a small picture to see it large instead.
   var main = document.getElementById('mainShot'), cap = document.getElementById('shotCap'), thumbs = document.querySelectorAll('.thumbs button');
-  thumbs.forEach(function (b) {
-    b.addEventListener('click', function () {
-      thumbs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-      main.src = b.dataset.src; main.alt = b.querySelector('img').alt; cap.textContent = b.dataset.cap;
-    });
-  });
+  var player = document.getElementById('player'), video = document.getElementById('trailer'), bigPlay = document.getElementById('bigPlay');
+  function show(b) {
+    var isVideo = b.hasAttribute('data-video');
+    thumbs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    player.hidden = !isVideo; main.hidden = isVideo; cap.textContent = b.dataset.cap;
+    if (isVideo) return;
+    video.pause(); main.src = b.dataset.src; main.alt = b.querySelector('img').alt;
+  }
+  function playTrailer() { show(thumbs[0]); var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+  thumbs.forEach(function (b) { b.addEventListener('click', function () { show(b); }); });
+  video.controls = false;   // the big play button stands in for the control bar until the trailer starts
+  bigPlay.addEventListener('click', playTrailer);
+  video.addEventListener('play', function () { bigPlay.hidden = true; video.controls = true; });
+  // "Watch the trailer" scrolls to it (the link does that by itself) and starts it.
+  document.querySelectorAll('[data-trailer]').forEach(function (a) { a.addEventListener('click', playTrailer); });
 </script>
 </body>
 </html>
