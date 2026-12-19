@@ -9,9 +9,9 @@
       "tagline": "Three forests. One giant axe.",
       "description": "Chop your way through 16,000 trees across three hand-built forests: an overgrown backyard, the snowy Frostpine Valley, and the deep Amazon. Leafy trees, real shadows and a living sky. Every swing sweeps through the trees, every tree pays out coins, and Bram's Trading Post turns those coins into faster swings, longer reach and bigger axes. Built for TikTok LIVE: viewers' gifts change the game while you play.",
       "developer": "StreamForge Games",
-      "version": "1.6.6",
+      "version": "1.7.0",
       "entry": "index.html",
-      "sizeBytes": 352009,
+      "sizeBytes": 396174,
       "accent": "#6be05a",
       "tags": [
         "Casual",
@@ -83,7 +83,7 @@
           {
             "id": "remove",
             "name": "Remove trees",
-            "desc": "A giant axe cuts them down. More trees, bigger axe",
+            "desc": "A giant axe, a rain of axes or a rolling log clears them. More trees, bigger show",
             "unit": "trees",
             "icon": "stump",
             "good": true,
@@ -138,7 +138,7 @@
           {
             "id": "add",
             "name": "Add trees",
-            "desc": "A wave of growth brings them up, even past the start",
+            "desc": "Seeds fall from the sky and the forest springs up, even past the start",
             "unit": "trees",
             "icon": "sprout",
             "good": false,
