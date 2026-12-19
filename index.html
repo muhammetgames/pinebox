@@ -110,6 +110,9 @@ h2 { margin: 0; font: 700 clamp(42px, 4.8vw, 60px)/1 var(--display); }
 .buy .top .price { color: var(--bone); font: 700 46px/1 var(--display); }
 .buy small { display: block; margin-top: 13px; color: var(--smoke); font-size: 13.5px; text-align: center; }
 .more { margin: 44px 0 0; color: var(--smoke); font-size: 15px; }
+.game + .game { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--line); }
+.out.soon { background: rgba(255, 178, 62, .14); color: #ffb23e; }
+.buy .top .price:empty { display: none; }
 
 /* events: two plain lists */
 .ev-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
@@ -183,7 +186,7 @@ footer .right { margin-left: auto; }
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="img/streamforge.png" alt="">StreamForge</a>
-    <nav aria-label="Sections"><a href="#game">The game</a><a href="#events">Gift events</a><a href="#how">How it works</a><a href="#faq">Questions</a><a data-discord href="https://discord.gg/YPuukZt7XT" target="_blank" rel="noopener">Discord</a></nav>
+    <nav aria-label="Sections"><a href="#game">The games</a><a href="#events">Gift events</a><a href="#how">How it works</a><a href="#faq">Questions</a><a data-discord href="https://discord.gg/YPuukZt7XT" target="_blank" rel="noopener">Discord</a></nav>
     <a class="btn" href="https://github.com/muhammetgames/pinebox/releases/latest/download/StreamForge-Setup.exe">Download launcher</a>
   </div>
 </header>
@@ -256,7 +259,38 @@ footer .right { margin-left: auto; }
           </div>
         </div>
       </div>
-      <p class="more">More games are being made. They will show up in the same launcher, next to Timber!.</p>
+      <div class="game" id="slime">
+        <div class="viewer">
+          <img class="main" src="slime/art/hero-floor.jpg" alt="Slime Time: a huge floor covered in green slime, with clean lanes pushed through it" width="1280" height="720" loading="lazy">
+          <div class="thumbs" role="group" aria-label="Pictures of Slime Time">
+            <button type="button" aria-pressed="true" data-src="slime/art/hero-floor.jpg" data-cap="One floor, one million slime"><img src="slime/art/hero-floor.jpg" alt="The floor" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="slime/art/shot-push.jpg" data-cap="Push it away, one lane at a time"><img src="slime/art/shot-push.jpg" alt="Pushing slime with the squeegee" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="slime/art/shot-comet.jpg" data-cap="A gift takes 25,000 slime off in one go"><img src="slime/art/shot-comet.jpg" alt="A soap comet clears a wide circle" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="slime/art/shot-pour.jpg" data-cap="Another gift pours more on"><img src="slime/art/shot-pour.jpg" alt="Slime pouring from the ceiling" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="slime/art/hero-king.jpg" data-cap="The Slime King: he resets the whole floor"><img src="slime/art/hero-king.jpg" alt="The Slime King" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="slime/art/hero-suds.jpg" data-cap="Big Suds: sent by a viewer to stop him"><img src="slime/art/hero-suds.jpg" alt="Big Suds facing the Slime King" loading="lazy" width="320" height="180"></button>
+          </div>
+          <p class="cap">One floor, one million slime</p>
+        </div>
+        <div class="info">
+          <span class="out" data-new>New</span>
+          <h3>Slime Time</h3>
+          <p>One huge floor, one million slime, and you with a squeegee. Your chat washes it away, pours more on, or wakes the Slime King to undo it all.</p>
+          <ul class="facts">
+            <li><svg><use href="#tick"/></svg>One big flat floor with nothing in your way</li>
+            <li><svg><use href="#tick"/></svg>9 events you can tie to any TikTok gift</li>
+            <li><svg><use href="#tick"/></svg>A reset with a countdown, and a save to stop it</li>
+            <li><svg><use href="#tick"/></svg>The viewer’s name shows on everything they set off</li>
+            <li><svg><use href="#tick"/></svg>Your progress saves by itself</li>
+          </ul>
+          <div class="buy">
+            <div class="top"><span class="price"></span><span>One-time, for one PC</span></div>
+            <a class="btn hot big wide" data-buy href="">Buy now</a>
+            <small>Your license key arrives by email in a minute.</small>
+          </div>
+        </div>
+      </div>
+      <p class="more">More games are being made. They will show up in the same launcher, next to these.</p>
     </div>
   </section>
 
@@ -344,23 +378,31 @@ footer .right { margin-left: auto; }
   // Until the store is set up, buy buttons say so instead of going nowhere.
   document.querySelectorAll('[data-buy]').forEach(function (a) {
     var h = a.getAttribute('href') || '';
-    if (!/^https:\/\//.test(h)) { a.classList.add('off'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent = 'Sales open soon'; }
+    if (!/^https:\/\//.test(h)) {
+      a.classList.add('off'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent = 'Sales open soon';
+      var g = a.closest('.game'), tag = g && g.querySelector('[data-new]'), price = g && g.querySelector('.price');   // a game that can't be bought yet
+      if (tag) { tag.textContent = 'Coming soon'; tag.classList.add('soon'); }
+      if (price) price.textContent = '';
+    }
   });
   // The Discord links only show once there is an invite link.
   document.querySelectorAll('[data-discord]').forEach(function (a) { if (!/^https:\/\//.test(a.getAttribute('href') || '')) { var box = a.closest('[data-discord-box]'); (box || a).remove(); } });
   document.querySelectorAll('a[href*="{{"]').forEach(function (a) { a.setAttribute('href', '#how'); });
-  // Trailer and picture strip: the trailer shows first; click a small picture to see it large instead.
-  var main = document.getElementById('mainShot'), cap = document.getElementById('shotCap'), thumbs = document.querySelectorAll('.thumbs button');
-  var player = document.getElementById('player'), video = document.getElementById('trailer'), bigPlay = document.getElementById('bigPlay');
-  function show(b) {
-    var isVideo = b.hasAttribute('data-video');
-    thumbs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-    player.hidden = !isVideo; main.hidden = isVideo; cap.textContent = b.dataset.cap;
-    if (isVideo) return;
-    video.pause(); main.src = b.dataset.src; main.alt = b.querySelector('img').alt;
-  }
-  function playTrailer() { show(thumbs[0]); var p = video.play(); if (p && p.catch) p.catch(function () {}); }
-  thumbs.forEach(function (b) { b.addEventListener('click', function () { show(b); }); });
+  // Each game has a strip of small pictures: click one to see it large. Timber!'s strip starts with its trailer.
+  var player = document.getElementById('player'), video = document.getElementById('trailer'), bigPlay = document.getElementById('bigPlay'), firstThumb = null;
+  document.querySelectorAll('.viewer').forEach(function (v) {
+    var main = v.querySelector('img.main'), cap = v.querySelector('.cap'), thumbs = v.querySelectorAll('.thumbs button'), hasVideo = !!v.querySelector('video');
+    function show(b) {
+      var isVideo = b.hasAttribute('data-video');
+      thumbs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      cap.textContent = b.dataset.cap;
+      if (hasVideo) { player.hidden = !isVideo; main.hidden = isVideo; if (!isVideo) video.pause(); }
+      if (!isVideo) { main.src = b.dataset.src; main.alt = b.querySelector('img').alt; }
+    }
+    thumbs.forEach(function (b) { b.addEventListener('click', function () { show(b); }); });
+    if (hasVideo) firstThumb = function () { show(thumbs[0]); };
+  });
+  function playTrailer() { if (firstThumb) firstThumb(); var p = video.play(); if (p && p.catch) p.catch(function () {}); }
   video.controls = false;   // the big play button stands in for the control bar until the trailer starts
   bigPlay.addEventListener('click', playTrailer);
   video.addEventListener('play', function () { bigPlay.hidden = true; video.controls = true; });
