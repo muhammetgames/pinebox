@@ -9,9 +9,9 @@
       "tagline": "One floor. One million slime.",
       "description": "A giant hall, a floor buried under one million blobs of slime, and you with a squeegee. Walk up one lane and back down the next and watch the counter fall as the floor comes up gleaming. Nothing stands in your way: it is one big flat floor, made to be cleared. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "entry": "index.html",
-      "sizeBytes": 231448,
+      "sizeBytes": 236403,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
@@ -35,7 +35,7 @@
         "art/shot-reset.jpg"
       ],
       "features": [
-        "One huge flat floor with exactly 1,000,000 slime on it, and nothing in your way",
+        "One huge flat floor with exactly 1,000,000 slime on it, and nothing in your way. Go past a million and the floor grows",
         "Hold the left mouse button to put the squeegee down, then push: up one lane, back down the next",
         "A counter that is always exact, and a floor that remembers every stripe you cleaned",
         "TikTok LIVE: viewers remove slime, add slime, jail you, reset the floor or save it",
