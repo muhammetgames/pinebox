@@ -7,16 +7,17 @@
       "id": "slime",
       "name": "Slime Time",
       "tagline": "One floor. One million slime.",
-      "description": "A giant hall, a floor buried under one million blobs of slime, and you with a squeegee. Walk up one lane and back down the next and watch the counter fall as the floor comes up gleaming. Nothing stands in your way: it is one big flat floor, made to be cleared. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
+      "description": "A giant floor buried under one million slime, and you with a squeegee. Walk up one lane and back down the next and watch the counter fall as the floor comes up gleaming. Clean Slime Hall and two more maps open: a rooftop high above the city at night, and a cavern of glowing crystals. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "entry": "index.html",
-      "sizeBytes": 262948,
+      "sizeBytes": 392164,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
         "Casual",
         "Cleaning",
+        "3 maps",
         "1,000,000 slime",
         "TikTok LIVE ready"
       ],
@@ -28,6 +29,8 @@
       "cover": "art/hero-floor.jpg",
       "screenshots": [
         "art/shot-push.jpg",
+        "art/map-roof.jpg",
+        "art/map-cave.jpg",
         "art/shot-comet.jpg",
         "art/shot-pour.jpg",
         "art/shot-mega.jpg",
@@ -35,7 +38,8 @@
         "art/shot-reset.jpg"
       ],
       "features": [
-        "One huge flat floor with exactly 1,000,000 slime on it, and nothing in your way. Go past a million and the floor grows",
+        "Three maps, each with exactly 1,000,000 slime: Slime Hall, then a rooftop at night and a crystal cave once you have cleaned the hall. Go past a million and the floor grows",
+        "Thick slime, two layers deep: running and pushing clears thousands of slime a second",
         "Hold the left mouse button to put the squeegee down, then push: up one lane, back down the next. Hold Shift to run",
         "A counter that is always exact, and a floor that remembers every stripe you cleaned",
         "Thick glossy slime that rolls up in front of the blade, a wet shine left behind it, and a hall that bubbles, drips and glows",
@@ -47,19 +51,24 @@
       ],
       "trail": [
         {
-          "name": "The floor",
-          "detail": "1,000,000 slime",
+          "name": "Slime Hall",
+          "detail": "The first floor",
           "image": "art/hero-floor.jpg"
+        },
+        {
+          "name": "Rooftop",
+          "detail": "Unlocks after Slime Hall",
+          "image": "art/map-roof.jpg"
+        },
+        {
+          "name": "Crystal Cave",
+          "detail": "Unlocks after Slime Hall",
+          "image": "art/map-cave.jpg"
         },
         {
           "name": "The Slime King",
           "detail": "Resets the floor",
           "image": "art/hero-king.jpg"
-        },
-        {
-          "name": "Big Suds",
-          "detail": "Saves the floor",
-          "image": "art/hero-suds.jpg"
         }
       ],
       "live": {
