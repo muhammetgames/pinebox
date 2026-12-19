@@ -261,16 +261,23 @@ footer .right { margin-left: auto; }
       </div>
       <div class="game" id="slime">
         <div class="viewer">
-          <img class="main" src="slime/art/hero-floor.jpg" alt="Slime Time: a huge floor covered in green slime, with clean lanes pushed through it" width="1280" height="720" loading="lazy">
-          <div class="thumbs" role="group" aria-label="Pictures of Slime Time">
-            <button type="button" aria-pressed="true" data-src="slime/art/hero-floor.jpg" data-cap="One floor, one million slime"><img src="slime/art/hero-floor.jpg" alt="The floor" loading="lazy" width="320" height="180"></button>
+          <div class="player">
+            <video class="main" controls playsinline preload="none" poster="img/slime-trailer-poster.jpg" width="1280" height="720" aria-label="Slime Time trailer">
+              <source src="video/slime-trailer.mp4" type="video/mp4">
+              <a href="video/slime-trailer.mp4">Download the trailer</a>
+            </video>
+            <button class="bigplay" type="button" aria-label="Play the Slime Time trailer"><span><svg aria-hidden="true"><use href="#play"/></svg></span><em>Trailer, 62 seconds</em></button>
+          </div>
+          <img class="main" src="slime/art/hero-floor.jpg" alt="Slime Time: a huge floor covered in green slime, with clean lanes pushed through it" width="1280" height="720" loading="lazy" hidden>
+          <div class="thumbs" role="group" aria-label="Trailer and pictures of Slime Time">
+            <button type="button" aria-pressed="true" data-video data-cap="Trailer: 62 seconds, with sound"><img src="img/slime-trailer-poster.jpg" alt="Trailer" loading="lazy" width="320" height="180"><span class="pl"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+            <button type="button" aria-pressed="false" data-src="slime/art/hero-floor.jpg" data-cap="One floor, one million slime"><img src="slime/art/hero-floor.jpg" alt="The floor" loading="lazy" width="320" height="180"></button>
             <button type="button" aria-pressed="false" data-src="slime/art/shot-push.jpg" data-cap="Push it away, one lane at a time"><img src="slime/art/shot-push.jpg" alt="Pushing slime with the squeegee" loading="lazy" width="320" height="180"></button>
             <button type="button" aria-pressed="false" data-src="slime/art/map-roof.jpg" data-cap="Rooftop: a second floor, high above the city at night"><img src="slime/art/map-roof.jpg" alt="The Rooftop map at night" loading="lazy" width="320" height="180"></button>
             <button type="button" aria-pressed="false" data-src="slime/art/map-cave.jpg" data-cap="Crystal Cave: a third floor, in a cavern of glowing crystals"><img src="slime/art/map-cave.jpg" alt="The Crystal Cave map" loading="lazy" width="320" height="180"></button>
-            <button type="button" aria-pressed="false" data-src="slime/art/hero-king.jpg" data-cap="The Slime King: he resets the whole floor"><img src="slime/art/hero-king.jpg" alt="The Slime King" loading="lazy" width="320" height="180"></button>
             <button type="button" aria-pressed="false" data-src="slime/art/hero-suds.jpg" data-cap="Big Suds: sent by a viewer to stop him"><img src="slime/art/hero-suds.jpg" alt="Big Suds facing the Slime King" loading="lazy" width="320" height="180"></button>
           </div>
-          <p class="cap">One floor, one million slime</p>
+          <p class="cap">Trailer: 62 seconds, with sound</p>
         </div>
         <div class="info">
           <span class="out" data-new>New</span>
@@ -388,26 +395,27 @@ footer .right { margin-left: auto; }
   // The Discord links only show once there is an invite link.
   document.querySelectorAll('[data-discord]').forEach(function (a) { if (!/^https:\/\//.test(a.getAttribute('href') || '')) { var box = a.closest('[data-discord-box]'); (box || a).remove(); } });
   document.querySelectorAll('a[href*="{{"]').forEach(function (a) { a.setAttribute('href', '#how'); });
-  // Each game has a strip of small pictures: click one to see it large. Timber!'s strip starts with its trailer.
-  var player = document.getElementById('player'), video = document.getElementById('trailer'), bigPlay = document.getElementById('bigPlay'), firstThumb = null;
+  // Each game has a strip of small pictures: click one to see it large. A strip can start with the game's trailer.
+  var playTimber = null;
   document.querySelectorAll('.viewer').forEach(function (v) {
-    var main = v.querySelector('img.main'), cap = v.querySelector('.cap'), thumbs = v.querySelectorAll('.thumbs button'), hasVideo = !!v.querySelector('video');
+    var main = v.querySelector('img.main'), cap = v.querySelector('.cap'), thumbs = v.querySelectorAll('.thumbs button'), player = v.querySelector('.player'), video = v.querySelector('video'), bigPlay = v.querySelector('.bigplay');
     function show(b) {
       var isVideo = b.hasAttribute('data-video');
       thumbs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
       cap.textContent = b.dataset.cap;
-      if (hasVideo) { player.hidden = !isVideo; main.hidden = isVideo; if (!isVideo) video.pause(); }
+      if (video) { player.hidden = !isVideo; main.hidden = isVideo; if (!isVideo) video.pause(); }
       if (!isVideo) { main.src = b.dataset.src; main.alt = b.querySelector('img').alt; }
     }
     thumbs.forEach(function (b) { b.addEventListener('click', function () { show(b); }); });
-    if (hasVideo) firstThumb = function () { show(thumbs[0]); };
+    if (!video) return;
+    function play() { show(thumbs[0]); var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+    video.controls = false;   // the big play button stands in for the control bar until the trailer starts
+    bigPlay.addEventListener('click', play);
+    video.addEventListener('play', function () { bigPlay.hidden = true; video.controls = true; document.querySelectorAll('.viewer video').forEach(function (o) { if (o !== video) o.pause(); }); });
+    if (v.querySelector('#trailer')) playTimber = play;
   });
-  function playTrailer() { if (firstThumb) firstThumb(); var p = video.play(); if (p && p.catch) p.catch(function () {}); }
-  video.controls = false;   // the big play button stands in for the control bar until the trailer starts
-  bigPlay.addEventListener('click', playTrailer);
-  video.addEventListener('play', function () { bigPlay.hidden = true; video.controls = true; });
   // "Watch the trailer" scrolls to it (the link does that by itself) and starts it.
-  document.querySelectorAll('[data-trailer]').forEach(function (a) { a.addEventListener('click', playTrailer); });
+  document.querySelectorAll('[data-trailer]').forEach(function (a) { a.addEventListener('click', function () { if (playTimber) playTimber(); }); });
 </script>
 </body>
 </html>
