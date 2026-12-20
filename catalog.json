@@ -1,23 +1,23 @@
 {
   "launcher": {
-    "version": "1.10.3"
+    "version": "1.10.4"
   },
   "games": [
     {
       "id": "slime",
       "name": "Slime Time",
       "tagline": "One floor. One million slime.",
-      "description": "A giant floor buried under one million thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Clean Slime Hall and two more maps open: a rooftop high above the city at night, and a cavern of glowing crystals. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
+      "description": "A giant floor buried under one million thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Three levels: clean Slime Hall and you move up to a rooftop high above the city at night, then a cavern of glowing crystals. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.3.2",
+      "version": "1.4.0",
       "entry": "index.html",
-      "sizeBytes": 454971,
+      "sizeBytes": 368495,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
         "Casual",
         "Cleaning",
-        "3 maps",
+        "3 levels",
         "1,000,000 slime",
         "TikTok LIVE ready"
       ],
@@ -38,11 +38,11 @@
         "art/shot-reset.jpg"
       ],
       "features": [
-        "Three maps, each with exactly 1,000,000 slime: Slime Hall, then a rooftop at night and a crystal cave once you have cleaned the hall. Go past a million and the floor grows",
+        "Three levels, each with exactly 1,000,000 slime: clean Slime Hall and the game takes you up to the Rooftop, then the Crystal Cave. Go past a million and the floor grows",
         "Thick 3D slime: it rolls up into a wave in front of the blade, leaves walls of goo along every lane, bubbles swell up and pop, and big landings send ripples across it",
         "Faster cleaning: a wider blade, about 2,500 slime a second walking and over 4,000 running",
         "Calm lo-fi background music: soft keys, a warm bass and a gentle beat that comes and goes, made for long streams",
-        "A big finish: a wave of shine sweeps the clean floor, the camera flies up over the map, and the results show what you and your viewers cleaned and added",
+        "A big finish: a wave of shine sweeps the clean floor, the camera flies up over the level, and the results show what you and your viewers cleaned and added",
         "Hold a mouse button (left or right) or F to put the squeegee down, then push: up one lane, back down the next. Hold Shift to run",
         "Viewers who save you or clean 300,000+ slime get an angel that follows you around with their name; whoever resets the floor or adds 300,000+ gets a devil (5 at a time)",
         "A counter that is always exact, and a floor that remembers every stripe you cleaned",
@@ -55,17 +55,17 @@
       "trail": [
         {
           "name": "Slime Hall",
-          "detail": "The first floor",
+          "detail": "Level 1",
           "image": "art/hero-floor.jpg"
         },
         {
           "name": "Rooftop",
-          "detail": "Unlocks after Slime Hall",
+          "detail": "Level 2: comes after Slime Hall",
           "image": "art/map-roof.jpg"
         },
         {
           "name": "Crystal Cave",
-          "detail": "Unlocks after Slime Hall",
+          "detail": "Level 3: comes after the Rooftop",
           "image": "art/map-cave.jpg"
         },
         {
@@ -161,7 +161,7 @@
           {
             "id": "instant",
             "name": "Instant reset",
-            "desc": "The Slime King covers the whole floor right away. No countdown, and shields can't block it.",
+            "desc": "The Slime King covers the whole floor right away. No countdown, and shields can't block it. On Level 2 or 3 it sends you all the way back to Level 1",
             "unit": "",
             "icon": "reset",
             "good": false,
