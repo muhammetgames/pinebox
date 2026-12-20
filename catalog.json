@@ -1,6 +1,6 @@
 {
   "launcher": {
-    "version": "1.10.2"
+    "version": "1.10.3"
   },
   "games": [
     {
@@ -9,9 +9,9 @@
       "tagline": "One floor. One million slime.",
       "description": "A giant floor buried under one million thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Clean Slime Hall and two more maps open: a rooftop high above the city at night, and a cavern of glowing crystals. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "entry": "index.html",
-      "sizeBytes": 454937,
+      "sizeBytes": 454971,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
@@ -79,7 +79,7 @@
           {
             "id": "remove",
             "name": "Remove slime",
-            "desc": "Soap bubbles, a scrubbing robot, a soap comet or a tidal wash clears it. More slime, bigger show",
+            "desc": "Soap bubbles, a scrubbing robot, a soap comet or a tidal wash clears it. More slime, bigger show. Up to 20,000,000 per gift",
             "unit": "slime",
             "icon": "sparkle",
             "good": true,
@@ -125,7 +125,7 @@
           {
             "id": "add",
             "name": "Add slime",
-            "desc": "Blobs, a pour from the ceiling, a slime meteor or a slime wave. It can go past one million",
+            "desc": "Blobs, a pour from the ceiling, a slime meteor or a slime wave. It can go past one million. Up to 20,000,000 per gift",
             "unit": "slime",
             "icon": "drop",
             "good": false,
