@@ -9,9 +9,9 @@
       "tagline": "One floor. One million slime.",
       "description": "A giant floor buried under one million thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Three levels: clean Slime Hall and you move up to a rooftop high above the city at night, then a cavern of glowing crystals. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "entry": "index.html",
-      "sizeBytes": 368495,
+      "sizeBytes": 369902,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
@@ -164,6 +164,26 @@
             "desc": "The Slime King covers the whole floor right away. No countdown, and shields can't block it. On Level 2 or 3 it sends you all the way back to Level 1",
             "unit": "",
             "icon": "reset",
+            "good": false,
+            "default": 1,
+            "noAmount": true
+          },
+          {
+            "id": "followsoff",
+            "name": "Follows off",
+            "desc": "From now on, follows do nothing (they won't add or remove slime) until someone turns follows back on",
+            "unit": "",
+            "icon": "bars",
+            "good": true,
+            "default": 1,
+            "noAmount": true
+          },
+          {
+            "id": "followson",
+            "name": "Follows on",
+            "desc": "Follows do what you set them to again",
+            "unit": "",
+            "icon": "key",
             "good": false,
             "default": 1,
             "noAmount": true
