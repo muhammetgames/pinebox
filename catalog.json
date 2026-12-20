@@ -9,9 +9,9 @@
       "tagline": "One floor. One million slime.",
       "description": "A giant floor buried under one million thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Three levels: clean Slime Hall and you move up to a rooftop high above the city at night, then a cavern of glowing crystals. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "entry": "index.html",
-      "sizeBytes": 369902,
+      "sizeBytes": 370406,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
@@ -49,7 +49,7 @@
         "TikTok LIVE: viewers remove slime, add slime, jail you, reset the floor or save it",
         "Eight different shows for gifts: soap bubbles, a scrubbing robot, a soap comet, a tidal wash, slime blobs, a ceiling pour, a slime meteor and a slime wave",
         "The Slime King resets the floor after a countdown, unless Big Suds is sent to wipe him out",
-        "Keep it clean: hold the floor at zero for 15 seconds to win",
+        "Keep it clean: hold the floor at zero to win (15 seconds, or pick 5 seconds to a minute in the settings)",
         "Four slime colors, and progress saves automatically"
       ],
       "trail": [
