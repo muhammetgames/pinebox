@@ -6,12 +6,12 @@
     {
       "id": "slime",
       "name": "Slime Time",
-      "tagline": "One floor. One million slime.",
-      "description": "A giant floor buried under one million thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Five levels: clean Slime Hall and you move up to a rooftop high above the city at night, a cavern of glowing crystals, the Slime King's castle at sunset, and a glass tunnel through a giant aquarium. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
+      "tagline": "Five floors. Up to ten million slime.",
+      "description": "A giant floor buried under thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Five levels, from one million slime up to ten million: clean Slime Hall and you move up to a rooftop high above the city at night, a snowy Christmas village under the northern lights, the Slime King's castle at sunset, and a glass tunnel through a giant aquarium. The floor and the slime mirror the whole level around you, and water ripples over every floor you clean. Pick from 15 slime colors, including mixes like Christmas and Rainbow. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.6.2",
+      "version": "1.7.0",
       "entry": "index.html",
-      "sizeBytes": 448038,
+      "sizeBytes": 581160,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
@@ -19,7 +19,7 @@
         "Cleaning",
         "5 levels",
         "Shop",
-        "1,000,000 slime",
+        "Up to 10,000,000 slime",
         "TikTok LIVE ready"
       ],
       "hero": [
@@ -30,12 +30,12 @@
       "cover": "art/hero-floor.jpg",
       "screenshots": [
         "art/shot-push.jpg",
+        "art/map-xmas.jpg",
         "art/map-castle.jpg",
         "art/map-aquarium.jpg",
         "art/shot-shop.jpg",
         "art/shot-shop-ui.jpg",
         "art/map-roof.jpg",
-        "art/map-cave.jpg",
         "art/shot-comet.jpg",
         "art/shot-pour.jpg",
         "art/shot-mega.jpg",
@@ -43,31 +43,35 @@
         "art/shot-reset.jpg"
       ],
       "features": [
-        "Five levels, each with exactly 1,000,000 slime: Slime Hall, the Rooftop, the Crystal Cave, Slime Castle and the Slime Aquarium. Clean one and the game takes you up to the next. Go past a million and the floor grows",
-        "New: Slime Castle, the King's own castle at sunset, with torches, flags, bats and gargoyles spitting slime into the moat, and the Slime Aquarium, a glass tunnel with fish, sharks, manta rays and jellyfish swimming past",
+        "Five levels, each bigger than the last: Slime Hall (1,000,000 slime), the Rooftop (3 million), the Christmas Village (6 million), Slime Castle (7.5 million) and the Slime Aquarium (10 million). The floors get much bigger (Level 5 is 200 metres wide and 390 long), the slime is never thicker. Clean one and the game takes you up to the next. Add more than a level holds and the floor grows; add more still and the slime piles up thicker, up to 500 million",
+        "New in 1.7, a whole new look: the floor and the slime mirror the level around you (the walls, the lights, the Slime King, your own squeegee), everything that moves casts a real shadow, the slime is deeper and glossier with ribbons of colour and glitter in it, and strings of slime stretch off the blade when you lift it",
+        "New: the Christmas Village is Level 3, with a giant Christmas tree, snowy cabins, snowmen, the northern lights, falling snow, Santa's sleigh in the sky and the Slime King dressed as Santa. Also new: fireworks over the Rooftop, a dragon circling Slime Castle, a whale swimming over the Aquarium and coloured spotlights in Slime Hall",
+        "New: 15 slime colors. Nine single colors (green, pink, blue, orange, red, yellow, purple, teal and snow white) and six mixes that put several colors on the floor at once: Christmas (wavy stripes of red, green and white), Rainbow, Cotton candy, Fire, Galaxy and Tropical. Pick one under Settings, Slime color",
+        "New: water on every floor. Rippling light from the water plays over the tiles you have cleaned on all five levels, as it always did in the Aquarium",
         "Thick 3D slime: it rolls up into a wave in front of the blade, leaves walls of goo along every lane, bubbles swell up and pop, and big landings send ripples across it",
-        "Faster cleaning: a wider blade, about 2,500 slime a second walking and over 4,000 running",
-        "A shop at the far end of every level: every 100 slime you clean is a coin. Spend coins with Gloop the shopkeeper on upgrades (Wider Blade, Fast Feet, Sprint, Coin Bonus) and 8 squeegees, from Bubblegum to Diamond. Coins and everything you buy carry over to every level",
+        "The same speed on every level: running with no upgrades cleans 5,000 slime a second (about 2,750 walking)",
+        "A shop at the far end of every level, rebuilt as a real little timber shop: a slate roof with a clock in the gable that shows the real time, a striped awning, shelves of jars and bottles, a glass tank of slime, barrels, crates and a chalk sign board. Every 100 slime you clean is a coin. Spend coins with Gloop the shopkeeper on upgrades (Wider Blade, Fast Feet, Sprint, Coin Bonus) and 8 squeegees, from Bubblegum to Diamond. What you buy goes with you from level to level. A reset by the Slime King takes your upgrades, an instant reset takes everything, and after Level 5 upgrades and squeegees start over (your coins stay)",
         "Calm lo-fi background music: soft keys, a warm bass and a gentle beat that comes and goes, made for long streams",
         "A big finish: a wave of shine sweeps the clean floor, the camera flies up over the level, and the results show what you and your viewers cleaned and added",
         "Hold a mouse button (left or right) or F to put the squeegee down, then push: up one lane, back down the next. Hold Shift to run",
         "Viewers who save you or clean 300,000+ slime get an angel that follows you around with their name; whoever resets the floor or adds 300,000+ gets a devil (5 at a time)",
         "A counter that is always exact, and a floor that remembers every stripe you cleaned",
-        "TikTok LIVE: viewers remove slime, add slime, jail you, reset the floor or save it",
+        "TikTok LIVE: viewers remove slime, add slime, jail you (jail time adds up, to 24 hours at most), upgrade or downgrade your squeegee, reset the floor or save it",
         "Eight different shows for gifts: soap bubbles, a scrubbing robot, a soap comet, a tidal wash, slime blobs, a ceiling pour, a slime meteor and a slime wave",
         "The Slime King resets the floor after a countdown, unless Big Suds is sent to wipe him out",
         "Keep it clean: hold the floor at zero to win (15 seconds, or pick 5 seconds to a minute in the settings)",
-        "Four slime colors, and progress saves automatically"
+        "Progress saves automatically",
+        "Opens in fullscreen (you can change that under Settings, Window)"
       ],
       "trail": [
         {
-          "name": "Slime Castle",
-          "detail": "Level 4: new",
-          "image": "art/map-castle.jpg"
+          "name": "Christmas Village",
+          "detail": "Level 3: new",
+          "image": "art/map-xmas.jpg"
         },
         {
           "name": "Slime Aquarium",
-          "detail": "Level 5: new",
+          "detail": "Level 5: 10 million",
           "image": "art/map-aquarium.jpg"
         },
         {
@@ -79,27 +83,27 @@
       "trailFull": [
         {
           "name": "Slime Hall",
-          "detail": "Level 1",
+          "detail": "Level 1: 1 million",
           "image": "art/hero-floor.jpg"
         },
         {
           "name": "Rooftop",
-          "detail": "Level 2",
+          "detail": "Level 2: 3 million",
           "image": "art/map-roof.jpg"
         },
         {
-          "name": "Crystal Cave",
-          "detail": "Level 3",
-          "image": "art/map-cave.jpg"
+          "name": "Christmas Village",
+          "detail": "Level 3: 6 million",
+          "image": "art/map-xmas.jpg"
         },
         {
           "name": "Slime Castle",
-          "detail": "Level 4: new",
+          "detail": "Level 4: 7.5 million",
           "image": "art/map-castle.jpg"
         },
         {
           "name": "Slime Aquarium",
-          "detail": "Level 5: new",
+          "detail": "Level 5: 10 million",
           "image": "art/map-aquarium.jpg"
         },
         {
@@ -113,7 +117,7 @@
           {
             "id": "remove",
             "name": "Remove slime",
-            "desc": "Soap bubbles, a scrubbing robot, a soap comet or a tidal wash clears it. More slime, bigger show. Up to 20,000,000 per gift",
+            "desc": "Soap bubbles, a scrubbing robot, a soap comet or a tidal wash clears it. More slime, bigger show",
             "unit": "slime",
             "icon": "sparkle",
             "good": true,
@@ -138,6 +142,15 @@
             "default": 15
           },
           {
+            "id": "squp",
+            "name": "Upgrade squeegee",
+            "desc": "Gives you the next squeegee up, free, and puts it in your hands. The row runs Classic, Bubblegum, Ocean Wave, Toxic Glow, Lava, Golden, Galaxy, Diamond",
+            "unit": "steps up",
+            "icon": "giant",
+            "good": true,
+            "default": 1
+          },
+          {
             "id": "save",
             "name": "Save",
             "desc": "Sends Big Suds to stop a reset during its countdown, or blocks the next one",
@@ -159,7 +172,7 @@
           {
             "id": "add",
             "name": "Add slime",
-            "desc": "Blobs, a pour from the ceiling, a slime meteor or a slime wave. It can go past one million. Up to 20,000,000 per gift",
+            "desc": "Blobs, a pour from the ceiling, a slime meteor or a slime wave. Past what the level holds the floor grows, and past that the slime piles up thicker: up to 500,000,000 on the floor",
             "unit": "slime",
             "icon": "drop",
             "good": false,
@@ -168,7 +181,7 @@
           {
             "id": "jail",
             "name": "Jail",
-            "desc": "A cage of light drops on you until the timer ends",
+            "desc": "A cage of light drops on you until the timer ends. Jail time adds up, to 24 hours at most (86,400 seconds), and is still there when you come back to the game",
             "unit": "seconds",
             "icon": "bars",
             "good": false,
@@ -184,6 +197,15 @@
             "default": 10
           },
           {
+            "id": "sqdown",
+            "name": "Downgrade squeegee",
+            "desc": "Takes your best squeegee away and hands you the one below it",
+            "unit": "steps down",
+            "icon": "snail",
+            "good": false,
+            "default": 1
+          },
+          {
             "id": "reset",
             "name": "Reset the floor",
             "desc": "The Slime King threatens to cover the whole floor again. Viewers get a countdown to save you.",
@@ -195,7 +217,7 @@
           {
             "id": "instant",
             "name": "Instant reset",
-            "desc": "The Slime King covers the whole floor right away. No countdown, and shields can't block it. On Level 2 or 3 it sends you all the way back to Level 1",
+            "desc": "The Slime King covers the whole floor right away. No countdown, and shields can't block it. On any level after the first it sends you all the way back to Level 1",
             "unit": "",
             "icon": "reset",
             "good": false,
