@@ -1,6 +1,6 @@
 {
   "launcher": {
-    "version": "1.10.4"
+    "version": "1.10.5"
   },
   "games": [
     {
@@ -61,9 +61,31 @@
       ],
       "trail": [
         {
+          "name": "Slime Castle",
+          "detail": "Level 4: new",
+          "image": "art/map-castle.jpg"
+        },
+        {
+          "name": "Slime Aquarium",
+          "detail": "Level 5: new",
+          "image": "art/map-aquarium.jpg"
+        },
+        {
+          "name": "The Slime King",
+          "detail": "Resets the floor",
+          "image": "art/hero-king.jpg"
+        }
+      ],
+      "trailFull": [
+        {
           "name": "Slime Hall",
           "detail": "Level 1",
           "image": "art/hero-floor.jpg"
+        },
+        {
+          "name": "Rooftop",
+          "detail": "Level 2",
+          "image": "art/map-roof.jpg"
         },
         {
           "name": "Crystal Cave",
@@ -79,6 +101,11 @@
           "name": "Slime Aquarium",
           "detail": "Level 5: new",
           "image": "art/map-aquarium.jpg"
+        },
+        {
+          "name": "The Slime King",
+          "detail": "Resets the floor",
+          "image": "art/hero-king.jpg"
         }
       ],
       "live": {
