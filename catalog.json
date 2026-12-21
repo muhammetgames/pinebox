@@ -7,17 +7,17 @@
       "id": "slime",
       "name": "Slime Time",
       "tagline": "One floor. One million slime.",
-      "description": "A giant floor buried under one million thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Three levels: clean Slime Hall and you move up to a rooftop high above the city at night, then a cavern of glowing crystals. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
+      "description": "A giant floor buried under one million thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Five levels: clean Slime Hall and you move up to a rooftop high above the city at night, a cavern of glowing crystals, the Slime King's castle at sunset, and a glass tunnel through a giant aquarium. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "entry": "index.html",
-      "sizeBytes": 401046,
+      "sizeBytes": 448001,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
         "Casual",
         "Cleaning",
-        "3 levels",
+        "5 levels",
         "Shop",
         "1,000,000 slime",
         "TikTok LIVE ready"
@@ -30,6 +30,8 @@
       "cover": "art/hero-floor.jpg",
       "screenshots": [
         "art/shot-push.jpg",
+        "art/map-castle.jpg",
+        "art/map-aquarium.jpg",
         "art/shot-shop.jpg",
         "art/shot-shop-ui.jpg",
         "art/map-roof.jpg",
@@ -41,7 +43,8 @@
         "art/shot-reset.jpg"
       ],
       "features": [
-        "Three levels, each with exactly 1,000,000 slime: clean Slime Hall and the game takes you up to the Rooftop, then the Crystal Cave. Go past a million and the floor grows",
+        "Five levels, each with exactly 1,000,000 slime: Slime Hall, the Rooftop, the Crystal Cave, Slime Castle and the Slime Aquarium. Clean one and the game takes you up to the next. Go past a million and the floor grows",
+        "New: Slime Castle, the King's own castle at sunset, with torches, flags, bats and gargoyles spitting slime into the moat, and the Slime Aquarium, a glass tunnel with fish, sharks, manta rays and jellyfish swimming past",
         "Thick 3D slime: it rolls up into a wave in front of the blade, leaves walls of goo along every lane, bubbles swell up and pop, and big landings send ripples across it",
         "Faster cleaning: a wider blade, about 2,500 slime a second walking and over 4,000 running",
         "A shop at the far end of every level: every 100 slime you clean is a coin. Spend coins with Gloop the shopkeeper on upgrades (Wider Blade, Fast Feet, Sprint, Coin Bonus) and 8 squeegees, from Bubblegum to Diamond. Coins and everything you buy carry over to every level",
@@ -63,19 +66,19 @@
           "image": "art/hero-floor.jpg"
         },
         {
-          "name": "Rooftop",
-          "detail": "Level 2: comes after Slime Hall",
-          "image": "art/map-roof.jpg"
-        },
-        {
           "name": "Crystal Cave",
-          "detail": "Level 3: comes after the Rooftop",
+          "detail": "Level 3",
           "image": "art/map-cave.jpg"
         },
         {
-          "name": "The Slime King",
-          "detail": "Resets the floor",
-          "image": "art/hero-king.jpg"
+          "name": "Slime Castle",
+          "detail": "Level 4: new",
+          "image": "art/map-castle.jpg"
+        },
+        {
+          "name": "Slime Aquarium",
+          "detail": "Level 5: new",
+          "image": "art/map-aquarium.jpg"
         }
       ],
       "live": {
