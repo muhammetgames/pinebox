@@ -1,6 +1,6 @@
 {
   "launcher": {
-    "version": "1.10.5"
+    "version": "1.10.6"
   },
   "games": [
     {
@@ -9,9 +9,9 @@
       "tagline": "Five floors. Up to ten million slime.",
       "description": "A giant floor buried under thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Five levels, from one million slime up to ten million: clean Slime Hall and you move up to a rooftop high above the city at night, a snowy Christmas village under the northern lights, the Slime King's castle at sunset, and a glass tunnel through a giant aquarium. The floor and the slime mirror the whole level around you, and water ripples over every floor you clean. Pick from 15 slime colors, including mixes like Christmas and Rainbow. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "entry": "index.html",
-      "sizeBytes": 581160,
+      "sizeBytes": 584168,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
