@@ -6,20 +6,20 @@
     {
       "id": "slime",
       "name": "Slime Time",
-      "tagline": "Five floors. Up to ten million slime.",
-      "description": "A giant floor buried under thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Five levels, from one million slime up to ten million: clean Slime Hall and you move up to a rooftop high above the city at night, a snowy Christmas village under the northern lights, the Slime King's castle at sunset, and a glass tunnel through a giant aquarium. The floor and the slime mirror the whole level around you, and water ripples over every floor you clean. Pick from 15 slime colors, including mixes like Christmas and Rainbow. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, or wake the Slime King to undo everything, unless someone sends the save in time.",
+      "tagline": "Seven floors. Up to fifteen million slime.",
+      "description": "A giant floor buried under thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Seven levels, from one million slime up to fifteen million: clean Slime Hall and you move up to a rooftop high above the city at night, a snowy Christmas village under the northern lights, the Slime King's castle at sunset, a glass tunnel through a giant aquarium, an island under an erupting volcano, and a base on the Moon. The floor and the slime mirror the whole level around you, and water ripples over every floor you clean. Pick from 15 slime colors, including mixes like Christmas and Rainbow. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, drop a mystery box with a wheel of prizes, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.7.1",
+      "version": "1.8.0",
       "entry": "index.html",
-      "sizeBytes": 584168,
+      "sizeBytes": 718298,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
         "Casual",
         "Cleaning",
-        "5 levels",
+        "7 levels",
         "Shop",
-        "Up to 10,000,000 slime",
+        "Up to 15,000,000 slime",
         "TikTok LIVE ready"
       ],
       "hero": [
@@ -29,6 +29,10 @@
       ],
       "cover": "art/hero-floor.jpg",
       "screenshots": [
+        "art/shot-box.jpg",
+        "art/map-volcano.jpg",
+        "art/map-moon.jpg",
+        "art/shot-box-win.jpg",
         "art/shot-push.jpg",
         "art/map-xmas.jpg",
         "art/map-castle.jpg",
@@ -43,20 +47,23 @@
         "art/shot-reset.jpg"
       ],
       "features": [
-        "Five levels, each bigger than the last: Slime Hall (1,000,000 slime), the Rooftop (3 million), the Christmas Village (6 million), Slime Castle (7.5 million) and the Slime Aquarium (10 million). The floors get much bigger (Level 5 is 200 metres wide and 390 long), the slime is never thicker. Clean one and the game takes you up to the next. Add more than a level holds and the floor grows; add more still and the slime piles up thicker, up to 500 million",
-        "New in 1.7, a whole new look: the floor and the slime mirror the level around you (the walls, the lights, the Slime King, your own squeegee), everything that moves casts a real shadow, the slime is deeper and glossier with ribbons of colour and glitter in it, and strings of slime stretch off the blade when you lift it",
-        "New: the Christmas Village is Level 3, with a giant Christmas tree, snowy cabins, snowmen, the northern lights, falling snow, Santa's sleigh in the sky and the Slime King dressed as Santa. Also new: fireworks over the Rooftop, a dragon circling Slime Castle, a whale swimming over the Aquarium and coloured spotlights in Slime Hall",
-        "New: 15 slime colors. Nine single colors (green, pink, blue, orange, red, yellow, purple, teal and snow white) and six mixes that put several colors on the floor at once: Christmas (wavy stripes of red, green and white), Rainbow, Cotton candy, Fire, Galaxy and Tropical. Pick one under Settings, Slime color",
-        "New: water on every floor. Rippling light from the water plays over the tiles you have cleaned on all five levels, as it always did in the Aquarium",
+        "New: the mystery box. A gift drops a box in front of you, it bursts open, and a wheel lying on its side spins prizes past until one wins: slime gone, slime added, coins, speed, a better squeegee, jail, even the Slime King. Choose what is on the wheel, how much of it, and the chance of each prize in StreamForge",
+        "New: Volcano Island, Level 6. A volcano that erupts, a river of lava, a skull cave, tiki idols that spit slime, palm trees and a phoenix flying over. The Slime King comes up in armour of lava rock",
+        "New: the Moon Base, Level 7. Earth in the sky, a rocket that takes off and lands, domes full of plants, rovers, astronauts, a space train and flying saucers. The Slime King wears a space helmet",
+        "Seven levels, each bigger than the last: Slime Hall (1,000,000 slime), the Rooftop (3 million), the Christmas Village (6 million), Slime Castle (7.5 million), the Slime Aquarium (10 million), Volcano Island (12.5 million) and the Moon Base (15 million). The floors get much bigger (Level 7 is 312 metres wide and 375 long), the slime is never thicker. Clean one and the game takes you up to the next. Add more than a level holds and the floor grows; add more still and the slime piles up thicker, up to 500 million",
+        "The floor and the slime mirror the level around you (the walls, the lights, the Slime King, your own squeegee), everything that moves casts a real shadow, the slime is deeper and glossier with ribbons of colour and glitter in it, and strings of slime stretch off the blade when you lift it",
+        "The Christmas Village has a giant Christmas tree, snowy cabins, snowmen, the northern lights, falling snow, Santa's sleigh in the sky and the Slime King dressed as Santa. Elsewhere: fireworks over the Rooftop, a fire-breathing dragon circling Slime Castle (rebuilt, with real wings, horns and claws), a whale swimming over the Aquarium and coloured spotlights in Slime Hall",
+        "15 slime colors. Nine single colors (green, pink, blue, orange, red, yellow, purple, teal and snow white) and six mixes that put several colors on the floor at once: Christmas (wavy stripes of red, green and white), Rainbow, Cotton candy, Fire, Galaxy and Tropical. Pick one under Settings, Slime color",
+        "Rippling light from the water plays over the tiles you have cleaned on all seven levels",
         "Thick 3D slime: it rolls up into a wave in front of the blade, leaves walls of goo along every lane, bubbles swell up and pop, and big landings send ripples across it",
         "The same speed on every level: running with no upgrades cleans 5,000 slime a second (about 2,750 walking)",
-        "A shop at the far end of every level, rebuilt as a real little timber shop: a slate roof with a clock in the gable that shows the real time, a striped awning, shelves of jars and bottles, a glass tank of slime, barrels, crates and a chalk sign board. Every 100 slime you clean is a coin. Spend coins with Gloop the shopkeeper on upgrades (Wider Blade, Fast Feet, Sprint, Coin Bonus) and 8 squeegees, from Bubblegum to Diamond. What you buy goes with you from level to level. A reset by the Slime King takes your upgrades, an instant reset takes everything, and after Level 5 upgrades and squeegees start over (your coins stay)",
+        "A shop at the far end of every level, rebuilt as a real little timber shop: a slate roof with a clock in the gable that shows the real time, a striped awning, shelves of jars and bottles, a glass tank of slime, barrels, crates and a chalk sign board. Every 100 slime you clean is a coin. Spend coins with Gloop the shopkeeper on upgrades (Wider Blade, Fast Feet, Sprint, Coin Bonus) and 8 squeegees, from Bubblegum to Diamond. What you buy goes with you from level to level. A reset by the Slime King takes your upgrades, an instant reset takes everything, and after Level 7 upgrades and squeegees start over (your coins stay)",
         "Calm lo-fi background music: soft keys, a warm bass and a gentle beat that comes and goes, made for long streams",
         "A big finish: a wave of shine sweeps the clean floor, the camera flies up over the level, and the results show what you and your viewers cleaned and added",
         "Hold a mouse button (left or right) or F to put the squeegee down, then push: up one lane, back down the next. Hold Shift to run",
         "Viewers who save you or clean 300,000+ slime get an angel that follows you around with their name; whoever resets the floor or adds 300,000+ gets a devil (5 at a time)",
         "A counter that is always exact, and a floor that remembers every stripe you cleaned",
-        "TikTok LIVE: viewers remove slime, add slime, jail you (jail time adds up, to 24 hours at most), upgrade or downgrade your squeegee, reset the floor or save it",
+        "TikTok LIVE: viewers remove slime, add slime, jail you (jail time adds up, to 24 hours at most), upgrade or downgrade your squeegee, give coins, drop a mystery box, reset the floor or save it",
         "Eight different shows for gifts: soap bubbles, a scrubbing robot, a soap comet, a tidal wash, slime blobs, a ceiling pour, a slime meteor and a slime wave",
         "The Slime King resets the floor after a countdown, unless Big Suds is sent to wipe him out",
         "Keep it clean: hold the floor at zero to win (15 seconds, or pick 5 seconds to a minute in the settings)",
@@ -65,19 +72,19 @@
       ],
       "trail": [
         {
-          "name": "Christmas Village",
-          "detail": "Level 3: new",
-          "image": "art/map-xmas.jpg"
+          "name": "Volcano Island",
+          "detail": "Level 6: new",
+          "image": "art/map-volcano.jpg"
         },
         {
-          "name": "Slime Aquarium",
-          "detail": "Level 5: 10 million",
-          "image": "art/map-aquarium.jpg"
+          "name": "Moon Base",
+          "detail": "Level 7: new",
+          "image": "art/map-moon.jpg"
         },
         {
-          "name": "The Slime King",
-          "detail": "Resets the floor",
-          "image": "art/hero-king.jpg"
+          "name": "Mystery box",
+          "detail": "New gift event",
+          "image": "art/shot-box.jpg"
         }
       ],
       "trailFull": [
@@ -107,6 +114,16 @@
           "image": "art/map-aquarium.jpg"
         },
         {
+          "name": "Volcano Island",
+          "detail": "Level 6: 12.5 million",
+          "image": "art/map-volcano.jpg"
+        },
+        {
+          "name": "Moon Base",
+          "detail": "Level 7: 15 million",
+          "image": "art/map-moon.jpg"
+        },
+        {
           "name": "The Slime King",
           "detail": "Resets the floor",
           "image": "art/hero-king.jpg"
@@ -122,6 +139,16 @@
             "icon": "sparkle",
             "good": true,
             "default": 1000
+          },
+          {
+            "id": "box",
+            "name": "Mystery box",
+            "desc": "A box drops in front of you and a sideways wheel of prizes spins out of it. You choose what is on the wheel and the chances",
+            "unit": "",
+            "icon": "box",
+            "good": true,
+            "default": 1,
+            "noAmount": true
           },
           {
             "id": "giant",
@@ -149,6 +176,15 @@
             "icon": "giant",
             "good": true,
             "default": 1
+          },
+          {
+            "id": "coins",
+            "name": "Give coins",
+            "desc": "Coins to spend at Gloop's shop",
+            "unit": "coins",
+            "icon": "coin",
+            "good": true,
+            "default": 1000
           },
           {
             "id": "save",
@@ -249,6 +285,72 @@
         "renamed": {
           "slow": "sticky",
           "mega": "giant"
+        },
+        "wheel": {
+          "action": "box",
+          "max": 16,
+          "skip": [
+            "followsoff",
+            "followson"
+          ],
+          "extra": [
+            {
+              "id": "nothing",
+              "name": "Nothing",
+              "desc": "No prize this time",
+              "icon": "none",
+              "good": true,
+              "default": 1,
+              "noAmount": true
+            }
+          ],
+          "defaults": [
+            {
+              "action": "remove",
+              "amount": 10000,
+              "chance": 20
+            },
+            {
+              "action": "add",
+              "amount": 10000,
+              "chance": 15
+            },
+            {
+              "action": "coins",
+              "amount": 5000,
+              "chance": 14
+            },
+            {
+              "action": "speed",
+              "amount": 20,
+              "chance": 11
+            },
+            {
+              "action": "giant",
+              "amount": 20,
+              "chance": 11
+            },
+            {
+              "action": "jail",
+              "amount": 30,
+              "chance": 10
+            },
+            {
+              "action": "squp",
+              "amount": 1,
+              "chance": 9
+            },
+            {
+              "action": "remove",
+              "amount": 250000,
+              "chance": 5
+            },
+            {
+              "action": "reset",
+              "amount": 60,
+              "chance": 5
+            }
+          ]
         }
       },
       "paid": true,
