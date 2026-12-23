@@ -9,7 +9,7 @@
       "tagline": "Something is frozen in there. Break the ice to find out.",
       "description": "A wrapped mystery box is frozen inside a giant block of ice, and you start with a hammer. Smash, burn, saw and drill your way in while your viewers' gifts break off chunks, bury you in more ice, or call a storm that freezes it all back. A wheel hands out ten tools, from a hammer that breaks 1 ice a second to a laser that breaks 1,000. Three Christmas levels: a snowy village at night, Santa's Workshop and the Gingerbread Kingdom.",
       "developer": "StreamForge Games",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "entry": "index.html",
       "accent": "#6cc4ff",
       "minLauncher": "1.12.0",
@@ -409,7 +409,7 @@
       "paid": true,
       "price": "$39.99",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_C5erUuw7IxQaOSJCL5BVHvvtwXVPOT3rGhaBr0A13pu",
-      "sizeBytes": 778107,
+      "sizeBytes": 785967,
       "baseUrl": "https://raw.githubusercontent.com/muhammetgames/pinebox/main/ice/",
       "files": [
         "index.html"
