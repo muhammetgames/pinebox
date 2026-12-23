@@ -51,6 +51,11 @@ nav a:hover { color: var(--bone); }
 .hero { position: relative; padding: 84px 0 150px; overflow: hidden; }
 .hero::before { content: ''; position: absolute; inset: auto -10% -45% -10%; height: 75%; background: radial-gradient(ellipse at 62% 100%, rgba(255, 107, 44, .15), transparent 65%); pointer-events: none; }
 .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+/* the newest game, one line above the headline */
+.fresh { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; margin: 0 0 26px; padding: 6px 16px 6px 6px; border-radius: 14px; border: 1px solid rgba(143, 224, 255, .28); background: rgba(143, 224, 255, .07); color: var(--bone); font-size: 15px; font-weight: 500; line-height: 1.35; text-decoration: none; transition: background .15s; }
+.fresh:hover { background: rgba(143, 224, 255, .14); }
+.fresh img { width: 76px; height: 43px; flex: none; border-radius: 9px; object-fit: cover; }
+.fresh b { color: #8fe0ff; font-weight: 700; }
 h1 { margin: 0; font: 700 clamp(58px, 7.6vw, 104px)/.88 var(--display); letter-spacing: -.5px; }
 .lede { max-width: 30em; margin: 24px 0 34px; color: var(--ash); font-size: 19px; line-height: 1.55; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -195,6 +200,7 @@ footer .right { margin-left: auto; }
   <div class="hero">
     <div class="wrap">
       <div>
+        <a class="fresh" href="#ice" data-for="ice"><img src="ice/art/hero-village.jpg" alt="" width="160" height="90"><span><b data-tag>New game</b><br>What’s in the Ice?</span></a>
         <h1>Your viewers play too.</h1>
         <p class="lede">StreamForge games react to your TikTok LIVE. Every gift, like and follow does something on screen, with the viewer’s name on it.</p>
         <div class="ctas">
@@ -245,7 +251,7 @@ footer .right { margin-left: auto; }
           <p class="cap">Trailer: 90 seconds, with sound</p>
         </div>
         <div class="info">
-          <span class="out" data-new>New</span>
+          <span class="out">Out now</span>
           <h3>Slime Time</h3>
           <p>A huge floor under a million thick slime, and you with a squeegee. Your chat washes it away, pours more on, or wakes the Slime King to undo it all.</p>
           <ul class="facts">
@@ -262,6 +268,53 @@ footer .right { margin-left: auto; }
           <div class="buy">
             <div class="top"><span class="price">$39.99</span><span>One-time, for one PC</span></div>
             <a class="btn hot big wide" data-buy href="https://buy.polar.sh/polar_cl_roDqgTIPWvg6XhjtQoA4xr4386BVy9eYeMbkm18cdoS">Buy now</a>
+            <small>Your license key arrives by email in a minute.</small>
+          </div>
+        </div>
+      </div>
+      <div class="game" id="ice">
+        <div class="viewer">
+          <div class="player">
+            <video class="main" controls playsinline preload="none" poster="img/ice-trailer-poster.jpg" width="1280" height="720" aria-label="What’s in the Ice? trailer">
+              <source src="video/ice-trailer.mp4" type="video/mp4">
+              <a href="video/ice-trailer.mp4">Download the trailer</a>
+            </video>
+            <button class="bigplay" type="button" aria-label="Play the What’s in the Ice? trailer"><span><svg aria-hidden="true"><use href="#play"/></svg></span><em>Trailer, 59 seconds</em></button>
+          </div>
+          <img class="main" src="ice/art/hero-village.jpg" alt="What’s in the Ice?: a box frozen in a giant block of ice in a snowy village" width="1280" height="720" loading="lazy" hidden>
+          <div class="thumbs" role="group" aria-label="Trailer and pictures of What’s in the Ice?">
+            <button type="button" aria-pressed="true" data-video data-cap="Trailer: 59 seconds, with sound"><img src="img/ice-trailer-poster.jpg" alt="Trailer" loading="lazy" width="320" height="180"><span class="pl"><svg aria-hidden="true"><use href="#play"/></svg></span></button>
+            <button type="button" aria-pressed="false" data-src="ice/art/shot-star.jpg" data-cap="The North Star Laser breaks 1,000 ice a second"><img src="ice/art/shot-star.jpg" alt="Melting the ice with the North Star Laser" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="ice/art/shot-wheel.jpg" data-cap="The tool wheel: a gift spins it, and you choose the chances"><img src="ice/art/shot-wheel.jpg" alt="The tool wheel spinning over the ice" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="ice/art/map-village.jpg" data-cap="Level 1, the Christmas Village: 1,000 ice under the northern lights"><img src="ice/art/map-village.jpg" alt="Level 1, the Christmas Village" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="ice/art/map-workshop.jpg" data-cap="Level 2, Santa’s Workshop: 5,000 ice among the toys"><img src="ice/art/map-workshop.jpg" alt="Level 2, Santa’s Workshop" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="ice/art/map-candy.jpg" data-cap="Level 3, the Gingerbread Kingdom: 10,000 ice in front of the candy castle"><img src="ice/art/map-candy.jpg" alt="Level 3, the Gingerbread Kingdom" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="ice/art/shot-saw.jpg" data-cap="The Chainsaw: 100 ice a second"><img src="ice/art/shot-saw.jpg" alt="Cutting the ice with the Chainsaw" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="ice/art/shot-comet.jpg" data-cap="A gift sends a comet: 2,500 ice gone at once"><img src="ice/art/shot-comet.jpg" alt="A comet smashing the ice" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="ice/art/shot-giant.jpg" data-cap="Viewers can grow the block to 10 million ice"><img src="ice/art/shot-giant.jpg" alt="A block of ten million ice towering over the village" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="ice/art/shot-storm.jpg" data-cap="The Big Freeze: save it before the countdown ends"><img src="ice/art/shot-storm.jpg" alt="A blizzard with a countdown" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="ice/art/shot-save.jpg" data-cap="Santa saves it, sent by a viewer"><img src="ice/art/shot-save.jpg" alt="Santa's sleigh flying over the village" loading="lazy" width="320" height="180"></button>
+            <button type="button" aria-pressed="false" data-src="ice/art/shot-box.jpg" data-cap="All the ice is gone. So what is in the box?"><img src="ice/art/shot-box.jpg" alt="The mystery box about to open" loading="lazy" width="320" height="180"></button>
+          </div>
+          <p class="cap">Trailer: 59 seconds, with sound</p>
+        </div>
+        <div class="info">
+          <span class="out" data-new>New</span>
+          <h3>What’s in the Ice?</h3>
+          <p>Something is frozen in a giant block of ice, and all you have is a hammer. Your chat breaks the ice with you, buries you in more, or freezes the whole thing back.</p>
+          <ul class="facts">
+            <li><svg><use href="#tick"/></svg>Ten tools on a spinning wheel, from a hammer that breaks 1 ice a second to a laser that breaks 1,000. The wheel can hand you a better one or a worse one</li>
+            <li><svg><use href="#tick"/></svg>Ice that cracks, splits and falls off in real chunks</li>
+            <li><svg><use href="#tick"/></svg>Three Christmas levels: a snowy village at night, Santa’s Workshop and the Gingerbread Kingdom</li>
+            <li><svg><use href="#tick"/></svg>A mystery box in the middle, with one of seven surprises inside</li>
+            <li><svg><use href="#tick"/></svg>The block grows when viewers add ice, up to 10 million</li>
+            <li><svg><use href="#tick"/></svg>14 events you can tie to any TikTok gift</li>
+            <li><svg><use href="#tick"/></svg>The Big Freeze undoes your work after a countdown, unless a viewer sends Santa to save it</li>
+            <li><svg><use href="#tick"/></svg>The viewer’s name shows on everything they set off</li>
+          </ul>
+          <div class="buy">
+            <div class="top"><span class="price">$39.99</span><span>One-time, for one PC</span></div>
+            <a class="btn hot big wide" data-buy href="">Buy now</a>
             <small>Your license key arrives by email in a minute.</small>
           </div>
         </div>
@@ -310,7 +363,7 @@ footer .right { margin-left: auto; }
 
   <section id="events">
     <div class="wrap">
-      <div class="head"><h2>What viewers can do</h2><p class="sub">Sixteen events in Slime Time. You choose which gift sets off which one, and how big it is. Timber! has twelve of its own.</p></div>
+      <div class="head"><h2>What viewers can do</h2><p class="sub">Sixteen events in Slime Time. You choose which gift sets off which one, and how big it is. What’s in the Ice? has fourteen of its own, and Timber! has twelve.</p></div>
       <div class="ev-cols">
         <div>
           <h3><i style="background:var(--quench)"></i>Helps you</h3>
@@ -398,9 +451,11 @@ footer .right { margin-left: auto; }
     var h = a.getAttribute('href') || '';
     if (!/^https:\/\//.test(h)) {
       a.classList.add('off'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent = 'Sales open soon';
-      var g = a.closest('.game'), tag = g && g.querySelector('[data-new]'), price = g && g.querySelector('.price');   // a game that can't be bought yet
+      var g = a.closest('.game'), tag = g && g.querySelector('[data-new]'), price = g && g.querySelector('.price'), small = g && g.querySelector('.buy small');   // a game that can't be bought yet
       if (tag) { tag.textContent = 'Coming soon'; tag.classList.add('soon'); }
       if (price) price.textContent = '';
+      if (small) small.textContent = 'It goes on sale right here.';
+      if (g && g.id) document.querySelectorAll('[data-for="' + g.id + '"] [data-tag]').forEach(function (t) { t.textContent = 'Coming soon'; });
     }
   });
   // The Discord links only show once there is an invite link.
