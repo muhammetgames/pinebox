@@ -9,7 +9,7 @@
       "tagline": "Something is frozen in there. Break the ice to find out.",
       "description": "A wrapped mystery box is frozen inside a giant block of ice, and you start with a hammer. Smash, burn, saw and drill your way in while your viewers' gifts break off chunks, bury you in more ice, or call a storm that freezes it all back. A wheel hands out ten tools, from a hammer that breaks 1 ice a second to a laser that breaks 1,000. Three Christmas levels: a snowy village at night, Santa's Workshop and the Gingerbread Kingdom.",
       "developer": "StreamForge Games",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "entry": "index.html",
       "accent": "#6cc4ff",
       "minLauncher": "1.12.0",
@@ -58,7 +58,7 @@
         "TikTok LIVE: 14 events for gifts, likes, follows, shares and chat words. Viewers break ice, add ice, spin the wheel, swap your tool, lock you in a candy cane jail, call the Big Freeze or save you from it",
         "The Big Freeze resets the ice after a countdown, unless a viewer sends Santa to save it",
         "The viewer's name and picture show up on what they set off",
-        "Six ice colors, a counter you can make bigger or smaller, graphics from Low to Ultra, and up to 100 times more ice in each level if you want a longer stream",
+        "Six ice colors, a counter and event texts you can each make bigger or smaller, graphics from Low to Ultra, and up to 100 times more ice in each level if you want a longer stream",
         "Hold a mouse button or F to break ice. Press T in the game to try every event without being live",
         "Progress saves by itself",
         "Opens in fullscreen (you can change that under Settings, Window)"
@@ -409,7 +409,7 @@
       "paid": true,
       "price": "$39.99",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_C5erUuw7IxQaOSJCL5BVHvvtwXVPOT3rGhaBr0A13pu",
-      "sizeBytes": 785967,
+      "sizeBytes": 789224,
       "baseUrl": "https://raw.githubusercontent.com/muhammetgames/pinebox/main/ice/",
       "files": [
         "index.html"
@@ -421,9 +421,9 @@
       "tagline": "Seven floors. Up to fifteen million slime.",
       "description": "A giant floor buried under thick, glossy slime, and you with a squeegee. Push it and the slime rolls up into a wave in front of the blade, leaving walls of goo on both sides of every clean lane. Seven levels, from one million slime up to fifteen million: clean Slime Hall and you move up to a rooftop high above the city at night, a snowy Christmas village under the northern lights, the Slime King's castle at sunset, a glass tunnel through a giant aquarium, an island under an erupting volcano, and a base on the Moon. The floor and the slime mirror the whole level around you, and water ripples over every floor you clean. Pick from 15 slime colors, including mixes like Christmas and Rainbow. Calm lo-fi music plays while you work. Built for TikTok LIVE: viewers' gifts wash slime away, pour more on, splat it on your screen, lock you in a cage, drop a mystery box with a wheel of prizes, or wake the Slime King to undo everything, unless someone sends the save in time.",
       "developer": "StreamForge Games",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "entry": "index.html",
-      "sizeBytes": 718298,
+      "sizeBytes": 722964,
       "accent": "#49e05a",
       "minLauncher": "1.10.0",
       "tags": [
@@ -459,6 +459,7 @@
         "art/shot-reset.jpg"
       ],
       "features": [
+        "New: Event text size in the settings. Make the words that pop up when viewers follow, add or remove slime, reset, save or jail you bigger or smaller",
         "New: the mystery box. A gift drops a box in front of you, it bursts open, and a wheel lying on its side spins prizes past until one wins: slime gone, slime added, coins, speed, a better squeegee, jail, even the Slime King. Choose what is on the wheel, how much of it, and the chance of each prize in StreamForge",
         "New: Volcano Island, Level 6. A volcano that erupts, a river of lava, a skull cave, tiki idols that spit slime, palm trees and a phoenix flying over. The Slime King comes up in armour of lava rock",
         "New: the Moon Base, Level 7. Earth in the sky, a rocket that takes off and lands, domes full of plants, rovers, astronauts, a space train and flying saucers. The Slime King wears a space helmet",
