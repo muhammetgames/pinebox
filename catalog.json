@@ -7,24 +7,26 @@
       "id": "ice",
       "name": "What's in the Ice?",
       "tagline": "Something is frozen in there. Break the ice to find out.",
-      "description": "A wrapped mystery box is frozen inside a giant block of ice, and you start with a hammer. Smash, burn, saw and drill your way in while your viewers' gifts break off chunks, bury you in more ice, or call a storm that freezes it all back. A wheel hands out ten tools, from a hammer that breaks 1 ice a second to a laser that breaks 1,000. Three Christmas levels: a snowy village at night, Santa's Workshop and the Gingerbread Kingdom.",
+      "description": "A wrapped mystery box is frozen inside a giant block of ice, and you start with a hammer. Smash, burn, saw and drill your way in while your viewers' gifts break off chunks, bury you in more ice, or call a storm that freezes it all back. A wheel hands out ten tools, from a hammer that breaks 1 ice a second to a laser that breaks 1,000. Five Christmas levels: a snowy village at night, Santa's Workshop, the Gingerbread Kingdom, a Snowman Carnival and an Ice Palace.",
       "developer": "StreamForge Games",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "entry": "index.html",
       "accent": "#6cc4ff",
       "minLauncher": "1.12.0",
       "tags": [
         "Christmas",
         "Ice breaking",
-        "3 levels",
+        "5 levels",
         "10 tools",
-        "Up to 10,000,000 ice",
+        "Up to 1 billion ice",
         "TikTok LIVE ready"
       ],
       "hero": [
         "art/hero-village.jpg",
         "art/hero-workshop.jpg",
-        "art/hero-candy.jpg"
+        "art/hero-candy.jpg",
+        "art/hero-fair.jpg",
+        "art/hero-palace.jpg"
       ],
       "cover": "art/hero-village.jpg",
       "screenshots": [
@@ -32,6 +34,14 @@
         "art/map-village.jpg",
         "art/map-workshop.jpg",
         "art/map-candy.jpg",
+        "art/map-fair.jpg",
+        "art/map-palace.jpg",
+        "art/shot-gingerbread.jpg",
+        "art/shot-snowmen.jpg",
+        "art/shot-rides.jpg",
+        "art/shot-gate.jpg",
+        "art/shot-bakery.jpg",
+        "art/shot-globe.jpg",
         "art/shot-wheel.jpg",
         "art/shot-wheel-win.jpg",
         "art/shot-saw.jpg",
@@ -49,12 +59,12 @@
       ],
       "features": [
         "A mystery box is frozen in the ice. Break every last piece, keep it ice free, and it opens: seven different surprises can be inside",
-        "Three Christmas levels: the Christmas Village (1,000 ice) with northern lights and a train, Santa's Workshop (5,000) full of toys and elves, and the Gingerbread Kingdom (10,000) with its candy castle",
+        "Five Christmas levels: the Christmas Village (1,000 ice) with northern lights, a train and a giant snowman, Santa's Workshop (5,000) full of toys and elves, the Gingerbread Kingdom (10,000) with a candy castle, a bakery and dancing gingerbread people, the Snowman Carnival (20,000) with a big wheel and a roller coaster, and the Ice Palace (50,000) with its frozen moat",
         "Ten tools: Claw Hammer, Ice Pick, Candy Cane Pickaxe, Sledgehammer, Blowtorch, Jackhammer, Chainsaw, Flamethrower, Glacier Drill and the North Star Laser. The first breaks 1 ice a second, the last 1,000",
         "The tool wheel: a gift makes it pop up, spin and stop within two seconds. It can hand you a better tool or a worse one, and you choose the chances with Edit the wheel",
         "Real chunks: the ice cracks, splits and falls off in pieces that smash on the ground, and you can see the box a little better with every hit",
         "Tools work from a distance: throw a hammer from across the square, or burn from far away",
-        "The block grows as viewers add ice, up to 10,000,000, and towers over the whole village",
+        "The block grows as viewers add ice, up to 1,000,000,000, and towers over the whole level",
         "TikTok LIVE: 14 events for gifts, likes, follows, shares and chat words. Viewers break ice, add ice, spin the wheel, swap your tool, lock you in a candy cane jail, call the Big Freeze or save you from it",
         "The Big Freeze resets the ice after a countdown, unless a viewer sends Santa to save it",
         "The viewer's name and picture show up on what they set off",
@@ -78,6 +88,16 @@
           "name": "Gingerbread",
           "detail": "Level 3: 10,000 ice",
           "image": "art/hero-candy.jpg"
+        },
+        {
+          "name": "Snowman Carnival",
+          "detail": "Level 4: 20,000 ice",
+          "image": "art/hero-fair.jpg"
+        },
+        {
+          "name": "The Ice Palace",
+          "detail": "Level 5: 50,000 ice",
+          "image": "art/hero-palace.jpg"
         },
         {
           "name": "The tool wheel",
@@ -156,7 +176,7 @@
           {
             "id": "add",
             "name": "Add ice",
-            "desc": "Snow and ice, falling icicles or an iceberg freeze onto the block. It grows, up to 10,000,000 ice",
+            "desc": "Snow and ice, falling icicles or an iceberg freeze onto the block. It grows, up to 1,000,000,000 ice",
             "unit": "ice",
             "icon": "snow",
             "good": false,
@@ -409,7 +429,7 @@
       "paid": true,
       "price": "$39.99",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_C5erUuw7IxQaOSJCL5BVHvvtwXVPOT3rGhaBr0A13pu",
-      "sizeBytes": 789224,
+      "sizeBytes": 1102256,
       "baseUrl": "https://raw.githubusercontent.com/muhammetgames/pinebox/main/ice/",
       "files": [
         "index.html"
