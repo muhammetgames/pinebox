@@ -1,8 +1,420 @@
 {
   "launcher": {
-    "version": "1.10.6"
+    "version": "1.12.0"
   },
   "games": [
+    {
+      "id": "ice",
+      "name": "What's in the Ice?",
+      "tagline": "Something is frozen in there. Break the ice to find out.",
+      "description": "A wrapped mystery box is frozen inside a giant block of ice, and you start with a hammer. Smash, burn, saw and drill your way in while your viewers' gifts break off chunks, bury you in more ice, or call a storm that freezes it all back. A wheel hands out ten tools, from a hammer that breaks 1 ice a second to a laser that breaks 1,000. Three Christmas levels: a snowy village at night, Santa's Workshop and the Gingerbread Kingdom.",
+      "developer": "StreamForge Games",
+      "version": "1.0.0",
+      "entry": "index.html",
+      "accent": "#6cc4ff",
+      "minLauncher": "1.12.0",
+      "tags": [
+        "Christmas",
+        "Ice breaking",
+        "3 levels",
+        "10 tools",
+        "Up to 10,000,000 ice",
+        "TikTok LIVE ready"
+      ],
+      "hero": [
+        "art/hero-village.jpg",
+        "art/hero-workshop.jpg",
+        "art/hero-candy.jpg"
+      ],
+      "cover": "art/hero-village.jpg",
+      "screenshots": [
+        "art/shot-star.jpg",
+        "art/map-village.jpg",
+        "art/map-workshop.jpg",
+        "art/map-candy.jpg",
+        "art/shot-wheel.jpg",
+        "art/shot-wheel-win.jpg",
+        "art/shot-saw.jpg",
+        "art/shot-flame.jpg",
+        "art/shot-drill.jpg",
+        "art/shot-sledge.jpg",
+        "art/shot-comet.jpg",
+        "art/shot-berg.jpg",
+        "art/shot-giant.jpg",
+        "art/shot-storm.jpg",
+        "art/shot-save.jpg",
+        "art/shot-jail.jpg",
+        "art/shot-last.jpg",
+        "art/shot-box.jpg"
+      ],
+      "features": [
+        "A mystery box is frozen in the ice. Break every last piece, keep it ice free, and it opens: seven different surprises can be inside",
+        "Three Christmas levels: the Christmas Village (1,000 ice) with northern lights and a train, Santa's Workshop (5,000) full of toys and elves, and the Gingerbread Kingdom (10,000) with its candy castle",
+        "Ten tools: Claw Hammer, Ice Pick, Candy Cane Pickaxe, Sledgehammer, Blowtorch, Jackhammer, Chainsaw, Flamethrower, Glacier Drill and the North Star Laser. The first breaks 1 ice a second, the last 1,000",
+        "The tool wheel: a gift makes it pop up, spin and stop within two seconds. It can hand you a better tool or a worse one, and you choose the chances with Edit the wheel",
+        "Real chunks: the ice cracks, splits and falls off in pieces that smash on the ground, and you can see the box a little better with every hit",
+        "Tools work from a distance: throw a hammer from across the square, or burn from far away",
+        "The block grows as viewers add ice, up to 10,000,000, and towers over the whole village",
+        "TikTok LIVE: 14 events for gifts, likes, follows, shares and chat words. Viewers break ice, add ice, spin the wheel, swap your tool, lock you in a candy cane jail, call the Big Freeze or save you from it",
+        "The Big Freeze resets the ice after a countdown, unless a viewer sends Santa to save it",
+        "The viewer's name and picture show up on what they set off",
+        "Six ice colors, a counter you can make bigger or smaller, graphics from Low to Ultra, and up to 100 times more ice in each level if you want a longer stream",
+        "Hold a mouse button or F to break ice. Press T in the game to try every event without being live",
+        "Progress saves by itself",
+        "Opens in fullscreen (you can change that under Settings, Window)"
+      ],
+      "trailFull": [
+        {
+          "name": "Christmas Village",
+          "detail": "Level 1: 1,000 ice",
+          "image": "art/hero-village.jpg"
+        },
+        {
+          "name": "Santa's Workshop",
+          "detail": "Level 2: 5,000 ice",
+          "image": "art/hero-workshop.jpg"
+        },
+        {
+          "name": "Gingerbread",
+          "detail": "Level 3: 10,000 ice",
+          "image": "art/hero-candy.jpg"
+        },
+        {
+          "name": "The tool wheel",
+          "detail": "10 tools to win",
+          "image": "art/shot-wheel.jpg"
+        },
+        {
+          "name": "The Big Freeze",
+          "detail": "Resets the ice",
+          "image": "art/shot-storm.jpg"
+        },
+        {
+          "name": "The mystery box",
+          "detail": "7 surprises",
+          "image": "art/shot-box.jpg"
+        }
+      ],
+      "live": {
+        "actions": [
+          {
+            "id": "remove",
+            "name": "Break ice",
+            "desc": "Burning coal, dynamite or a comet smashes ice off the block. More ice, bigger show",
+            "unit": "ice",
+            "icon": "sparkle",
+            "good": true,
+            "default": 1000
+          },
+          {
+            "id": "spin",
+            "name": "Tool wheel",
+            "desc": "A wheel pops up on the screen, spins for a second or two and gives you a tool. It can be better or worse than the one you have. You choose the chances",
+            "unit": "",
+            "icon": "box",
+            "good": true,
+            "default": 1,
+            "noAmount": true
+          },
+          {
+            "id": "toolup",
+            "name": "Better tool",
+            "desc": "Gives you the next tool up",
+            "unit": "steps up",
+            "icon": "giant",
+            "good": true,
+            "default": 1
+          },
+          {
+            "id": "speed",
+            "name": "Double speed",
+            "desc": "Your tool breaks ice twice as fast",
+            "unit": "seconds",
+            "icon": "speed",
+            "good": true,
+            "default": 20
+          },
+          {
+            "id": "save",
+            "name": "Save",
+            "desc": "Santa flies over and stops a reset during its countdown, or it waits as a shield that blocks the next one",
+            "unit": "",
+            "icon": "shield",
+            "good": true,
+            "default": 1,
+            "noAmount": true
+          },
+          {
+            "id": "unjail",
+            "name": "Less jail time",
+            "desc": "Takes seconds off your jail time",
+            "unit": "seconds off",
+            "icon": "key",
+            "good": true,
+            "default": 10
+          },
+          {
+            "id": "add",
+            "name": "Add ice",
+            "desc": "Snow and ice, falling icicles or an iceberg freeze onto the block. It grows, up to 10,000,000 ice",
+            "unit": "ice",
+            "icon": "snow",
+            "good": false,
+            "default": 1000
+          },
+          {
+            "id": "tooldown",
+            "name": "Worse tool",
+            "desc": "Takes you back to the tool below",
+            "unit": "steps down",
+            "icon": "snail",
+            "good": false,
+            "default": 1
+          },
+          {
+            "id": "slow",
+            "name": "Frozen fingers",
+            "desc": "Your tool breaks ice at half speed",
+            "unit": "seconds",
+            "icon": "snow",
+            "good": false,
+            "default": 15
+          },
+          {
+            "id": "jail",
+            "name": "Jail",
+            "desc": "A cage of giant candy canes drops on you. Jail time adds up, to 24 hours at most (86,400 seconds)",
+            "unit": "seconds",
+            "icon": "bars",
+            "good": false,
+            "default": 15
+          },
+          {
+            "id": "reset",
+            "name": "Reset the ice",
+            "desc": "A blizzard rolls in with a countdown. If nobody sends a save, the whole block freezes back. You keep your tool and your level",
+            "unit": "seconds to save",
+            "icon": "reset",
+            "good": false,
+            "default": 60
+          },
+          {
+            "id": "instant",
+            "name": "Instant reset",
+            "desc": "The ice freezes back right away and you start over at Level 1 with the Claw Hammer. No countdown, and shields can't block it",
+            "unit": "",
+            "icon": "reset",
+            "good": false,
+            "default": 1,
+            "noAmount": true
+          },
+          {
+            "id": "followsoff",
+            "name": "Follows off",
+            "desc": "From now on, follows do nothing until someone turns them back on",
+            "unit": "",
+            "icon": "bars",
+            "good": true,
+            "default": 1,
+            "noAmount": true
+          },
+          {
+            "id": "followson",
+            "name": "Follows on",
+            "desc": "Follows do what you set them to again",
+            "unit": "",
+            "icon": "key",
+            "good": false,
+            "default": 1,
+            "noAmount": true
+          }
+        ],
+        "defaults": [],
+        "wheel": {
+          "title": "Tool wheel",
+          "action": "spin",
+          "max": 16,
+          "skip": [
+            "remove",
+            "spin",
+            "toolup",
+            "speed",
+            "save",
+            "unjail",
+            "add",
+            "tooldown",
+            "slow",
+            "jail",
+            "reset",
+            "instant",
+            "followsoff",
+            "followson"
+          ],
+          "extra": [
+            {
+              "id": "t_hammer",
+              "name": "Claw Hammer",
+              "desc": "1 ice a second",
+              "unit": "",
+              "icon": "giant",
+              "good": true,
+              "default": 1,
+              "noAmount": true
+            },
+            {
+              "id": "t_pick",
+              "name": "Ice Pick",
+              "desc": "2 ice a second",
+              "unit": "",
+              "icon": "giant",
+              "good": true,
+              "default": 1,
+              "noAmount": true
+            },
+            {
+              "id": "t_cane",
+              "name": "Candy Cane Pickaxe",
+              "desc": "5 ice a second",
+              "unit": "",
+              "icon": "giant",
+              "good": true,
+              "default": 1,
+              "noAmount": true
+            },
+            {
+              "id": "t_sledge",
+              "name": "Sledgehammer",
+              "desc": "10 ice a second",
+              "unit": "",
+              "icon": "giant",
+              "good": true,
+              "default": 1,
+              "noAmount": true
+            },
+            {
+              "id": "t_torch",
+              "name": "Blowtorch",
+              "desc": "25 ice a second",
+              "unit": "",
+              "icon": "giant",
+              "good": true,
+              "default": 1,
+              "noAmount": true
+            },
+            {
+              "id": "t_jack",
+              "name": "Jackhammer",
+              "desc": "50 ice a second",
+              "unit": "",
+              "icon": "giant",
+              "good": true,
+              "default": 1,
+              "noAmount": true
+            },
+            {
+              "id": "t_saw",
+              "name": "Chainsaw",
+              "desc": "100 ice a second",
+              "unit": "",
+              "icon": "giant",
+              "good": true,
+              "default": 1,
+              "noAmount": true
+            },
+            {
+              "id": "t_flame",
+              "name": "Flamethrower",
+              "desc": "250 ice a second",
+              "unit": "",
+              "icon": "giant",
+              "good": true,
+              "default": 1,
+              "noAmount": true
+            },
+            {
+              "id": "t_drill",
+              "name": "Glacier Drill",
+              "desc": "500 ice a second",
+              "unit": "",
+              "icon": "giant",
+              "good": true,
+              "default": 1,
+              "noAmount": true
+            },
+            {
+              "id": "t_star",
+              "name": "North Star Laser",
+              "desc": "1,000 ice a second",
+              "unit": "",
+              "icon": "giant",
+              "good": true,
+              "default": 1,
+              "noAmount": true
+            }
+          ],
+          "defaults": [
+            {
+              "action": "t_hammer",
+              "amount": 1,
+              "chance": 30
+            },
+            {
+              "action": "t_pick",
+              "amount": 1,
+              "chance": 22
+            },
+            {
+              "action": "t_cane",
+              "amount": 1,
+              "chance": 16
+            },
+            {
+              "action": "t_sledge",
+              "amount": 1,
+              "chance": 12
+            },
+            {
+              "action": "t_torch",
+              "amount": 1,
+              "chance": 8
+            },
+            {
+              "action": "t_jack",
+              "amount": 1,
+              "chance": 5
+            },
+            {
+              "action": "t_saw",
+              "amount": 1,
+              "chance": 3.5
+            },
+            {
+              "action": "t_flame",
+              "amount": 1,
+              "chance": 2
+            },
+            {
+              "action": "t_drill",
+              "amount": 1,
+              "chance": 1
+            },
+            {
+              "action": "t_star",
+              "amount": 1,
+              "chance": 0.5
+            }
+          ]
+        }
+      },
+      "paid": true,
+      "price": "$39.99",
+      "checkoutUrl": "https://buy.polar.sh/polar_cl_C5erUuw7IxQaOSJCL5BVHvvtwXVPOT3rGhaBr0A13pu",
+      "sizeBytes": 778107,
+      "baseUrl": "https://raw.githubusercontent.com/muhammetgames/pinebox/main/ice/",
+      "files": [
+        "index.html"
+      ]
+    },
     {
       "id": "slime",
       "name": "Slime Time",
