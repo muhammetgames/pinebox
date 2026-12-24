@@ -9,7 +9,7 @@
       "tagline": "Something is frozen in there. Break the ice to find out.",
       "description": "A wrapped mystery box is frozen inside a giant block of ice, and you start with a hammer. Smash, burn, saw and drill your way in while your viewers' gifts break off chunks, bury you in more ice, or call a storm that freezes it all back. A wheel hands out ten tools, from a hammer that breaks 1 ice a second to a laser that breaks 1,000. Five Christmas levels: a snowy village at night, Santa's Workshop, the Gingerbread Kingdom, a Snowman Carnival and an Ice Palace.",
       "developer": "StreamForge Games",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "entry": "index.html",
       "accent": "#6cc4ff",
       "minLauncher": "1.12.0",
@@ -66,7 +66,7 @@
         "Tools work from a distance: throw a hammer from across the square, or burn from far away",
         "The block grows as viewers add ice, up to 1,000,000,000, and towers over the whole level",
         "TikTok LIVE: 14 events for gifts, likes, follows, shares and chat words. Viewers break ice, add ice, spin the wheel, swap your tool, lock you in a candy cane jail, call the Big Freeze or save you from it",
-        "The Big Freeze resets the ice after a countdown, unless a viewer sends Santa to save it",
+        "The Big Freeze puts the ice back to what the level started with after a countdown, unless a viewer sends Santa to save it",
         "The viewer's name and picture show up on what they set off",
         "Six ice colors, a counter and event texts you can each make bigger or smaller, graphics from Low to Ultra, and up to 100 times more ice in each level if you want a longer stream",
         "Hold a mouse button or F to break ice. Press T in the game to try every event without being live",
@@ -212,7 +212,7 @@
           {
             "id": "reset",
             "name": "Reset the ice",
-            "desc": "A blizzard rolls in with a countdown. If nobody sends a save, the whole block freezes back. You keep your tool and your level",
+            "desc": "A blizzard rolls in with a countdown. If nobody sends a save, the ice goes back to what the level started with. You keep your tool and your level",
             "unit": "seconds to save",
             "icon": "reset",
             "good": false,
@@ -429,7 +429,7 @@
       "paid": true,
       "price": "$39.99",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_C5erUuw7IxQaOSJCL5BVHvvtwXVPOT3rGhaBr0A13pu",
-      "sizeBytes": 1102256,
+      "sizeBytes": 1102535,
       "baseUrl": "https://raw.githubusercontent.com/muhammetgames/pinebox/main/ice/",
       "files": [
         "index.html"
